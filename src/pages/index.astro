@@ -20,6 +20,7 @@ const media: Record<string, { img?: string; pos?: string; vid?: string; alt?: st
   antarctica: { pos: '40% 55%', vid: '6299729/6299729-hd_1076_1318_30fps.mp4', vpos: '50% 40%' },
   'north-america': { img: unsplash('photo-1778704828743-31586fcea70d', 1200), vid: '3735933/3735933-sd_960_540_24fps.mp4', vpos: '66% 50%' },
   'central-america': { vid: '17482885/17482885-sd_960_540_25fps.mp4', vpos: '55% 50%' },
+  oceania: { vid: '19714337/19714337-hd_1080_1920_30fps.mp4' },                            // driving toward Aoraki / Mount Cook, Ravish Maqsood (Pexels)
 };
 const destinations = withAutoDestinations(stories)
   .filter(d => stories.some(s => storyInDestination(s.data.region, d)))
