@@ -116,6 +116,8 @@ sources:
     url: https://theluxurytravelexpert.com/2018/06/20/review-amanwella/
 ---
 
+Yala National Park is in the far southeast of Sri Lanka, where dry scrub jungle runs down to the Indian Ocean, about 300 kilometres from Colombo, across the Hambantota and Monaragala districts.
+
 In August 1908 a 27-year-old civil servant called Leonard Woolf was given charge of the Hambantota District, the dry, thinly peopled corner of southern Ceylon that runs east along the coast to the edge of the Yala game sanctuary. He had arrived in the colony four years earlier as a cadet, served in Jaffna and Kandy, and was now Assistant Government Agent, which meant he was tax collector, magistrate, census officer and road inspector for a district where, by his biographers' account, he was almost the only European. He went round it on a bicycle, on a pony and on foot.
 
 Woolf is remembered now as Virginia Woolf's husband and the co-founder of the Hogarth Press. Very few of the people who drive past Hambantota on the way to Yala know that he spent three years there, or that the jungle he saw on those rounds became the setting of the novel he published in 1913, The Village in the Jungle, now counted a foundational novel in Sri Lanka and still little known anywhere else. Fewer still know about the man who taught him the jungle: Henry Engelbrecht, a Boer prisoner of war who refused to swear allegiance to the British crown, stayed on in Ceylon, and became Yala's first game warden.
