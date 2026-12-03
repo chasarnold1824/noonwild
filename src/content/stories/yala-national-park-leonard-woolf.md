@@ -12,6 +12,7 @@ imageSourceUrl: https://unsplash.com/photos/_sFOJHDmO6A
 featured: false
 draft: false
 keyTakeaways:
+  - "Where it is: Yala National Park is in the far southeast of Sri Lanka, where dry scrub jungle meets the Indian Ocean, about 300 kilometres from Colombo in the Hambantota and Monaragala districts."
   - "Yala has one of the highest leopard densities in the world, and Block I, entered from Palatupana, is where most of them are seen. Plan three nights and at least four game drives."
   - "December to March is the dry, sunny season on the south coast, which makes this the right time to pair Yala with a beach. For the best leopard odds go from February to July, and avoid the dry-season closure: in 2026, Blocks I and II shut from 14 September to 15 October."
   - "For design and the full lodge experience, book Wild Coast Tented Lodge, 28 cocoon tents between the park and the sea, with Two MICHELIN Keys. For privacy, book one of the 14 cabins at Uga Chena Huts, all-inclusive with game drives, from about US$960 a night."
@@ -115,8 +116,6 @@ sources:
   - title: "The Luxury Travel Expert: Review of Amanwella"
     url: https://theluxurytravelexpert.com/2018/06/20/review-amanwella/
 ---
-
-Yala National Park is in the far southeast of Sri Lanka, where dry scrub jungle runs down to the Indian Ocean, about 300 kilometres from Colombo, across the Hambantota and Monaragala districts.
 
 In August 1908 a 27-year-old civil servant called Leonard Woolf was given charge of the Hambantota District, the dry, thinly peopled corner of southern Ceylon that runs east along the coast to the edge of the Yala game sanctuary. He had arrived in the colony four years earlier as a cadet, served in Jaffna and Kandy, and was now Assistant Government Agent, which meant he was tax collector, magistrate, census officer and road inspector for a district where, by his biographers' account, he was almost the only European. He went round it on a bicycle, on a pony and on foot.
 
