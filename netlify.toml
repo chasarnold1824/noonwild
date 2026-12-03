@@ -7,3 +7,57 @@
 # Netlify Image CDN: resize and cache every remote story image (hotel, NPS, Unsplash)
 [images]
   remote_images = ["https://.*"]
+
+# Destinations are grouped by world region; old country and park pages point to their region.
+[[redirects]]
+  from = "/destinations/rwanda/*"
+  to = "/destinations/east-africa/"
+  status = 301
+[[redirects]]
+  from = "/destinations/uganda/*"
+  to = "/destinations/east-africa/"
+  status = 301
+[[redirects]]
+  from = "/destinations/kenya/*"
+  to = "/destinations/east-africa/"
+  status = 301
+[[redirects]]
+  from = "/destinations/botswana/*"
+  to = "/destinations/southern-africa/"
+  status = 301
+[[redirects]]
+  from = "/destinations/namibia/*"
+  to = "/destinations/southern-africa/"
+  status = 301
+[[redirects]]
+  from = "/destinations/zambia/*"
+  to = "/destinations/southern-africa/"
+  status = 301
+[[redirects]]
+  from = "/destinations/pantanal/*"
+  to = "/destinations/south-america/"
+  status = 301
+[[redirects]]
+  from = "/destinations/patagonia/*"
+  to = "/destinations/south-america/"
+  status = 301
+[[redirects]]
+  from = "/destinations/galapagos/*"
+  to = "/destinations/south-america/"
+  status = 301
+[[redirects]]
+  from = "/destinations/yellowstone/*"
+  to = "/destinations/north-america/"
+  status = 301
+[[redirects]]
+  from = "/destinations/canadian-rockies/*"
+  to = "/destinations/north-america/"
+  status = 301
+[[redirects]]
+  from = "/destinations/northern-norway/*"
+  to = "/destinations/the-arctic/"
+  status = 301
+[[redirects]]
+  from = "/destinations/new-zealand/*"
+  to = "/destinations/oceania/"
+  status = 301
