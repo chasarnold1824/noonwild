@@ -23,6 +23,8 @@ export const destinations: (Omit<Destination, 'img' | 'pos'> & { img?: string; p
     blurb: 'The Southern Alps of New Zealand, Tasmania\'s wild highlands, and the mountaineers and naturalists who got there first.' },
   { slug: 'north-africa-middle-east', name: 'North Africa and the Middle East', regions: ['North Africa and the Middle East', 'Egypt', 'Oman', 'Jordan', 'Morocco'],
     blurb: 'Temples on the Nile, the Empty Quarter, and desert journeys that began with an explorer.' },
+  { slug: 'south-asia', name: 'South Asia', regions: ['South Asia', 'Sri Lanka', 'India', 'Nepal', 'Bhutan', 'Maldives'],
+    blurb: "Leopards in Sri Lanka's Yala, tigers in India's forests, the Himalaya, and the colonial officers and naturalists who wrote it all down." },
 ];
 export type Destination = { slug: string; name: string; regions: string[]; img: string; pos: string; blurb: string };
 
