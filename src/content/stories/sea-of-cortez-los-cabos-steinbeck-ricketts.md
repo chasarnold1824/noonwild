@@ -2,7 +2,7 @@
 title: "The Sea of Cortez, After Steinbeck and Ricketts."
 dek: "In March 1940 a marine biologist and his novelist friend chartered a fishing boat out of Monterey and spent six weeks turning over rocks in the Gulf of California. Here is where they collected, what the sea looks like now, and the five Sea of Cortez resorts I would put you in for whale season."
 category: Destination guide
-region: Baja California Sur
+region: "Baja California Sur, Mexico"
 date: 2026-11-29
 image: https://upload.wikimedia.org/wikipedia/commons/4/4a/Isla_Esp%C3%ADritu_Santo_and_Isla_Partida_%285378264191%29.jpg
 imageAlt: "The turquoise coves and red cliffs of Isla Espíritu Santo and Isla Partida in the Sea of Cortez, off La Paz in Baja California Sur."
