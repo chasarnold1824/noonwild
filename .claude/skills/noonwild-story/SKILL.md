@@ -28,7 +28,7 @@ Read before writing: `references/format.md` (structure and voice, modeled on noo
    - Hotels and lodges: the property's own site plus Forbes Travel Guide or the MICHELIN Guide. Use real, operating properties only. Include specs Noon likes: room or suite count, rating or award, opening or renovation year.
    - Never invent quotes, numbers, dates or partnerships.
 
-5. **Write** the story to `src/content/stories/<slug>.md` following `references/format.md`. Slug: lowercase, hyphenated, matches the title's search phrase.
+5. **Write** the story to `src/content/stories/<slug>.md` following `references/format.md`. Slug: lowercase, hyphenated, matches the title's search phrase. Set `region` to a value already listed under the right world region in `src/data/destinations.ts` (e.g. `United States`, `Kenya`). If the place is new, add its name to that region's `regions` list in the same PR; otherwise the site creates a stray destination section just for it.
 
 6. **Images.** Source 3 to 6 images per `references/images.md`: a hero, one per hotel, one or two of the place or the historical figure. Save them to `public/img/` or hotlink per that file, and add the credit in each caption.
 
