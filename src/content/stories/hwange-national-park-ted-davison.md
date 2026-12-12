@@ -4,11 +4,11 @@ dek: "In September 1928 a 22-year-old named Ted Davison became the first warden 
 category: Destination guide
 region: Zimbabwe
 date: 2026-12-11
-image: https://images.unsplash.com/photo-1671893099398-0091262a6636?auto=format&fit=crop&w=2400&q=80
-imageAlt: "An elephant standing in open grassland among trees and bushes in Hwange National Park, Zimbabwe."
+image: https://images.unsplash.com/photo-1488158302608-a31885ac02ff?auto=format&fit=crop&w=2400&q=80
+imageAlt: "A herd of elephants with calves arriving at a waterhole at sunset in Hwange National Park, Zimbabwe."
 imagePosition: "50% 55%"
 imageCredit: "Image courtesy of Unsplash."
-imageSourceUrl: https://unsplash.com/photos/8NExfN0deoQ
+imageSourceUrl: https://unsplash.com/photos/I7KBqnjN9xM
 featured: false
 draft: false
 keyTakeaways:
