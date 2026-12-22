@@ -25,6 +25,8 @@ export const destinations: (Omit<Destination, 'img' | 'pos'> & { img?: string; p
     blurb: 'Temples on the Nile, the Empty Quarter, and desert journeys that began with an explorer.' },
   { slug: 'south-asia', name: 'South Asia', regions: ['South Asia', 'Sri Lanka', 'India', 'Nepal', 'Bhutan', 'Maldives'],
     blurb: "Leopards in Sri Lanka's Yala, tigers in India's forests, the Himalaya, and the colonial officers and naturalists who wrote it all down." },
+  { slug: 'east-asia', name: 'East Asia', regions: ['East Asia', 'Japan'],
+    blurb: "Japan's pilgrim trails, onsen and temple cities, and the naturalists who walked them first." },
   { slug: 'southeast-asia', name: 'Southeast Asia', regions: ['Southeast Asia', 'Vietnam', 'Laos', 'Cambodia', 'Thailand', 'Malaysia', 'Indonesia', 'Philippines'],
     blurb: "Sarawak's rainforest and river mouths, orangutans and proboscis monkeys in Borneo, and the collectors who found the birds." },
 ];
