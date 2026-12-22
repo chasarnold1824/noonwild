@@ -61,3 +61,15 @@
   from = "/destinations/new-zealand/*"
   to = "/destinations/oceania/"
   status = 301
+[[redirects]]
+  from = "/destinations/south-asia/*"
+  to = "/destinations/asia/"
+  status = 301
+[[redirects]]
+  from = "/destinations/southeast-asia/*"
+  to = "/destinations/asia/"
+  status = 301
+[[redirects]]
+  from = "/destinations/east-asia/*"
+  to = "/destinations/asia/"
+  status = 301
