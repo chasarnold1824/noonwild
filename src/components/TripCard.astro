@@ -4,7 +4,7 @@ import { cover, photos } from '../data/photos';
 import { cdn } from '../img.mjs';
 interface Props { trip: Expedition; d?: string; }
 const { trip: t, d = '0s' } = Astro.props;
-const c = t.slug === 'yellowstone' ? photos.cabins : cover(t.slug);
+const c = t.slug === 'yellowstone' ? photos.wolf : cover(t.slug);
 const Tag = t.page ? 'a' : 'div';
 ---
 <Tag class:list={['trip-card', 'reveal', { soon: !t.page }]} style={`--d:${d}`} href={t.page ? `/expeditions/${t.slug}/` : undefined}>

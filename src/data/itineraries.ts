@@ -83,7 +83,7 @@ export const itineraries: Record<string, Itinerary> = {
       { n: 'Day 1', t: 'Cape Town first.', p: 'Check in to the Mount Nelson, in its gardens under Table Mountain. Welcome dinner with the group.', stay: 'Mount Nelson', meals: 'Dinner', img: 'nelson' },
       { n: 'Day 2', t: 'Getting ready.', p: 'A polar briefing and a check of your cold-weather gear, then time for Table Mountain.', stay: 'Mount Nelson', meals: 'Breakfast, dinner' },
       { n: 'Day 3', t: 'Land on the ice.', p: 'About five hours by private jet to the blue-ice runway at Wolf\u2019s Fang, then on to Echo Camp.', stay: 'Echo Camp', meals: 'All meals', img: 'pod' },
-      { n: 'Days 4 to 7', t: 'Emperors and blue ice.', p: 'When the weather opens, you fly to the emperor colony at Atka Bay to see the adults and their chicks. On the other days, walk the blue ice tunnels, hike to a peak or try abseiling.', stay: 'Echo Camp', meals: 'All meals', img: 'chicks' },
+      { n: 'Days 4 to 7', t: 'Emperors and blue ice.', p: 'When the weather opens, you fly to the emperor colony at Atka Bay to see the adults and their chicks. On the other days, walk the blue ice tunnels, hike to a peak or try abseiling.', stay: 'Echo Camp', meals: 'All meals', img: 'emperors' },
       { n: 'Day 8', t: 'Back to summer.', p: 'Fly back to Cape Town, and on home from there.', meals: 'Breakfast', img: 'icecave' },
     ],
     stays: [
@@ -93,7 +93,7 @@ export const itineraries: Record<string, Itinerary> = {
     inc: ['Two nights at the Mount Nelson, with breakfast', 'The private jet to Antarctica and back', 'Echo Camp, with all meals and drinks', 'The penguin flight to Atka Bay, weather allowing', 'Polar guides and every camp activity', 'Advice on what to wear'],
     exc: ['International flights to Cape Town', 'Travel insurance with evacuation cover (required)', 'Tips', 'Single supplement'],
     note: 'Flights to the ice go when the weather lets them. Weather days are built in, but keep your flights home flexible.',
-    cta: 'Stand on the ice.', ctaImg: 'emperors',
+    cta: 'Stand on the ice.', ctaImg: 'echo',
   },
   'bali-sumba': {
     title: 'Bali and Sumba', crumb: 'Indonesia', hero: 'bali-sumba',
@@ -167,7 +167,7 @@ export const itineraries: Record<string, Itinerary> = {
       { n: 'Day 2', t: 'Down into the clouds.', p: 'About three and a half hours by road to Mashpi Lodge, glass walls in the middle of the forest.', stay: 'Mashpi Lodge', meals: 'All meals', img: 'mashpi' },
       { n: 'Day 3', t: 'Over the canopy.', p: 'Ride the open Dragonfly gondola above the trees, walk to waterfalls, and stand still among hummingbirds.', stay: 'Mashpi Lodge', meals: 'All meals', img: 'dragonfly' },
       { n: 'Day 4', t: 'Back to the old town.', p: 'A last forest morning, then the road to Quito for its churches, its plazas and the cable car up Pichincha.', stay: 'Casa Gangotena', meals: 'Breakfast', img: 'hummingbird' },
-      { n: 'Day 5', t: 'Out to the islands.', p: 'Fly to Baltra and cross to Santa Cruz, where Pikaia Lodge sits on an extinct crater.', stay: 'Pikaia Lodge', meals: 'All meals', img: 'pikaia' },
+      { n: 'Day 5', t: 'Out to the islands.', p: 'Fly to Baltra and cross to Santa Cruz, where Pikaia Lodge sits on an extinct crater.', stay: 'Pikaia Lodge', meals: 'All meals', img: 'bartolome' },
       { n: 'Day 6', t: 'A day at sea.', p: 'By yacht to a neighboring island: sea lions on the sand, iguanas on the rocks, and time to snorkel.', stay: 'Pikaia Lodge', meals: 'All meals', img: 'sealion' },
       { n: 'Day 7', t: 'The giants.', p: 'Walk among wild giant tortoises in the lodge\u2019s own reserve, then visit the Charles Darwin Research Station.', stay: 'Pikaia Lodge', meals: 'All meals', img: 'tortoise' },
       { n: 'Day 8', t: 'Home.', p: 'Fly back to the mainland and connect to your flight home.', meals: 'Breakfast' },
@@ -222,7 +222,7 @@ export const itineraries: Record<string, Itinerary> = {
     story: { id: 'kanha-tiger-safari-george-schaller', img: 'tiger', kick: 'Read before you go', name: 'Kanha, Where the Wild Tiger Was First Studied.', p: 'In 1963 George Schaller moved his family into a forest bungalow and spent more than a year watching tigers. What he learned still shapes every tiger drive.' },
     kick: 'Seven nights, day by day',
     days: [
-      { n: 'Day 1', t: 'By boat to the palace.', p: 'Land in Udaipur and cross Lake Pichola by boat to Taj Lake Palace, white marble in the middle of the water.', stay: 'Taj Lake Palace', img: 'lakepool' },
+      { n: 'Day 1', t: 'By boat to the palace.', p: 'Land in Udaipur and cross Lake Pichola by boat to Taj Lake Palace, white marble in the middle of the water.', stay: 'Taj Lake Palace', img: 'lakepalace' },
       { n: 'Day 2', t: 'The lake city.', p: 'A free morning, then the City Palace, and a private boat past Jag Mandir at sunset.', stay: 'Taj Lake Palace', meals: 'Breakfast', img: 'citypalace' },
       { n: 'Day 3', t: 'Into leopard country.', p: 'Walk old Udaipur, then about four hours by road to the granite hills of SUJÁN JAWAI.', stay: 'SUJÁN JAWAI', meals: 'Breakfast, dinner', img: 'jawaidusk' },
       { n: 'Day 4', t: 'Leopards on the rocks.', p: 'Go out at dawn and dusk to look for leopards among the boulders. In between, walk with Rabari herders, who share these hills with them.', stay: 'SUJÁN JAWAI', meals: 'All meals', img: 'leopard' },
@@ -326,7 +326,7 @@ export const itineraries: Record<string, Itinerary> = {
     ],
     inc: ['Seven nights in the hotels above, with daily breakfast', 'All meals at Sanctuary Lodge', 'Both trains, including the Hiram Bingham', 'Two guided visits to Machu Picchu, with entry', 'The cooking day, lunch at Hacienda Sarapampa and the Misminay visit', 'A private guide and transfers', 'Airport meet and greet'],
     exc: ['International flights', 'Flights from Lima to Cusco and back', 'Drinks with meals, and optional extras in Cusco', 'Meals at our restaurant picks. We book your table', insurance, 'Tips', 'Single supplement'],
-    cta: 'Stay after the last train.', ctaImg: 'solyluna',
+    cta: 'Stay after the last train.', ctaImg: 'machu',
   },
   thailand: {
     title: 'Bangkok, the North and the Beach', crumb: 'Thailand', hero: 'thailand',

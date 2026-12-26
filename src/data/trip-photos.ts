@@ -26,6 +26,11 @@ const samui = at('Four Seasons Koh Samui', 'https://www.fourseasons.com/kohsamui
 const ks = '-3000,0000-1687,5000/publish/content/dam/fourseasons/images/web/KOH/KOH_';
 
 export const tripPhotos: Record<string, Photo> = {
+  // Earlier covers, now used inside the pages
+  machu: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/80_-_Machu_Picchu_-_Juin_2009_-_edit.2.jpg/1920px-80_-_Machu_Picchu_-_Juin_2009_-_edit.2.jpg', alt: 'Late light on Machu Picchu below Huayna Picchu.', credit: 'Martin St-Amant', source: 'https://commons.wikimedia.org/wiki/File:80_-_Machu_Picchu_-_Juin_2009_-_edit.2.jpg', license: ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'], pos: '50% 62%' },
+  lakepalace: { src: 'https://cdn.sanity.io/images/ocl5w36p/ihcl_prod/69ac7a724d1606fd34deb0fb2f20e9b6a80fcf20-3840x1860.jpg?w=2400', alt: 'Taj Lake Palace on Lake Pichola at sunrise.', credit: 'Taj Lake Palace', source: 'https://www.tajhotels.com/en-in/hotels/taj-lake-palace-udaipur/gallery', pos: '40% 50%' },
+  bartolome: { src: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Galapagos_%2847395199751%29.jpg', alt: 'Pinnacle Rock and the twin beaches of Bartolomé Island.', credit: 'Pedro Szekely', source: 'https://commons.wikimedia.org/wiki/File:Galapagos_(47395199751).jpg', license: ['CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0/'], pos: '72% 50%' },
+  echo: { src: 'https://cdn.sanity.io/images/kq9qn5zn/production/e8f4017af2a82d33033eccb471f753fc573fb1e4-1750x1080.png', alt: 'Two cyclists on the ice beside the pods of White Desert\'s Echo camp.', credit: 'White Desert', source: 'https://white-desert.com/camps/echo-base', pos: '40% 70%' },
   // South Africa
   capegrace: { src: 'https://k3-prod-afar-media.s3.us-west-2.amazonaws.com/brightspot/53/d8/9cb527424225a750283d51049d6d/cape-grace-marina-view.jpg', alt: 'Cape Grace on its quay in the yacht basin, Cape Town.', credit: 'Cape Grace', source: 'https://www.afar.com/hotels/cape-grace-review' },
   boulders: wm('0c', 'Penguins_at_Boulders_Beach_04.jpg', 'African penguins at Boulders Beach near Cape Town.', 'Satdeep Gill', 'BY-SA 4.0'),
@@ -37,7 +42,6 @@ export const tripPhotos: Record<string, Photo> = {
   zebras: sabi('4616/6382/5732/zebras-watering-hole-sabi-sabi.jpg', 'Zebras drinking at a waterhole at Sabi Sabi.'),
   // Antarctica
   emperors: wd('7cdb4e4998fe7f85b6ae33a21db3d991c332f4f7-2000x1333.jpg', 'Emperor penguins at the Atka Bay colony.'),
-  chicks: wd('9a7271308285617ec9f11adc8e7705f8b70e28da-2000x1333.jpg', 'Emperor penguin chicks close to their parents at Atka Bay.'),
   icecave: wd('727cb22c944e4e55ca8cb6215c25981b9a231572-2000x1333.jpg', 'Inside a blue ice cave in Queen Maud Land.'),
   nunatak: wd('c1991197e52a01e66920ae5fd7715dfa5483c09c-2000x1333.jpg', 'Hikers on a rock peak above the Antarctic ice.'),
   pod: wd('ed162c97159041683b2d00415377bf9535ceaf05-2352x1568.jpg', 'A bedroom inside a heated sky pod at Echo camp.'),

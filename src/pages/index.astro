@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import RowCard from '../components/RowCard.astro';
-import Atlas from '../components/Atlas.astro';
 import Montage from '../components/Montage.astro';
 import { allStories, fmtDate, readingTime } from '../lib';
 import { cdn } from '../img.mjs';
@@ -13,13 +12,21 @@ const featured = stories.find(s => s.data.featured && !s.data.draft) ?? stories[
 const list = stories.filter(s => s !== featured).slice(0, 4);
 
 // Hero carousel: the planned expeditions, so the first thing you see is somewhere you can go.
-// Trips with a clip that was filmed in that place play it in focus; the rest show their cover photo.
-const media: Record<string, { vid: string; vpos?: string; at?: number }> = {
+// Every trip plays a clip in focus. A bare path is a Pexels file; full URLs come from Wikimedia Commons (credited in the footer).
+const commons = 'https://upload.wikimedia.org/wikipedia/commons/transcoded/';
+const media: Record<string, { vid: string; vpos?: string; at?: number; alt?: string }> = {
   yellowstone: { vid: '3735933/3735933-sd_960_540_24fps.mp4', vpos: '66% 50%' },
-  'south-africa': { vid: '18197398/18197398-sd_960_540_30fps.mp4', vpos: '40% 50%' },   // elephant herd at the water
+  galapagos: { vid: '39773158/16960711_540_960_30fps.mp4' },                               // sea lions on a Galapagos beach, Brett Bennett
+  japan: { vid: '41511423/17802308_960_540_60fps.mp4' },                                    // autumn canal in Kyoto (Pexels)
+  'south-africa': { vid: '18197398/18197398-sd_960_540_30fps.mp4', vpos: '40% 50%' },      // elephant herd at the water
   iceland: { vid: '34492362/14614694_960_540_30fps.mp4' },
-  antarctica: { vid: '6299729/6299729-hd_1076_1318_30fps.mp4', vpos: '50% 40%' },
-  'new-zealand': { vid: '19714337/19714337-hd_1080_1920_30fps.mp4' },                     // driving toward Aoraki/Mount Cook, Ravish Maqsood (Pexels)
+  india: { vid: '30214834/12953737_960_540_60fps.mp4', vpos: '66% 50%' },                  // Bengal tiger on a forest road, Bharath Kumar Venkatesh
+  'bali-sumba': { vid: '29781865/12797147_960_540_30fps.mp4' },                            // Bali rice terraces from the air
+  antarctica: { vid: commons + '8/8f/Life_in_the_Colony.ogv/Life_in_the_Colony.ogv.1080p.vp9.webm', alt: commons + '8/8f/Life_in_the_Colony.ogv/Life_in_the_Colony.ogv.360p.mpeg4.mov' }, // emperor penguins and chick, Christopher Michel
+  peru: { vid: '29604765/12740964_960_540_30fps.mp4', vpos: '70% 50%' },                   // Machu Picchu from the air
+  bhutan: { vid: commons + '8/8a/Ethnic_Festival_in_Paro_%28Bhutan%29_2.webm/Ethnic_Festival_in_Paro_%28Bhutan%29_2.webm.480p.vp9.webm', alt: commons + '8/8a/Ethnic_Festival_in_Paro_%28Bhutan%29_2.webm/Ethnic_Festival_in_Paro_%28Bhutan%29_2.webm.360p.mpeg4.mov' }, // masked dancers at Paro, Viktor Pinchuk
+  'new-zealand': { vid: '19714337/19714337-hd_1080_1920_30fps.mp4' },                      // driving toward Aoraki/Mount Cook, Ravish Maqsood
+  thailand: { vid: '17444271/17444271-sd_540_720_30fps.mp4' },                             // elephant, Francesco Attilio Alice
 };
 const lead = ['yellowstone', 'galapagos', 'japan', 'south-africa', 'iceland', 'india', 'bali-sumba', 'antarctica', 'peru', 'bhutan', 'new-zealand', 'thailand'];
 const trips = lead.map(s => expeditions.find(e => e.slug === s)!).map(t => { const c = t.slug === 'yellowstone' ? photos.wolf : cover(t.slug); return { ...t, href: `/expeditions/${t.slug}/`, img: c.src, pos: c.pos ?? '50% 50%', short: t.slug === 'yellowstone' ? 'Yellowstone' : t.place, ...media[t.slug] }; });
@@ -49,7 +56,7 @@ const steps = [
       <p class="hero-sub enter" style="--d:.35s">Twelve expeditions, planned and ready to request.</p>
       <div class="carousel enter" style="--d:.45s" aria-label="Expeditions">
         {trips.map((t, i) => (
-          <a class="c-card" href={t.href} data-i={i} aria-label={`${t.name}, ${t.place}, ${t.nights}`}><img src={cdn(t.img, 800)} alt="" style={`object-position:${t.pos}`}>{t.vid && <video muted loop playsinline preload="none" aria-hidden="true" data-src={`https://videos.pexels.com/video-files/${t.vid}`} data-at={t.at ?? 0} style={`object-position:${t.vpos ?? '50% 50%'}`}></video>}<span>{t.short}<small>{t.nights}</small></span></a>
+          <a class="c-card" href={t.href} data-i={i} aria-label={`${t.name}, ${t.place}, ${t.nights}`}><img src={cdn(t.img, 800)} alt="" style={`object-position:${t.pos}`}>{t.vid && <video muted loop playsinline preload="none" aria-hidden="true" data-src={t.vid.startsWith('http') ? t.vid : `https://videos.pexels.com/video-files/${t.vid}`} data-alt={t.alt} data-at={t.at ?? 0} style={`object-position:${t.vpos ?? '50% 50%'}`}></video>}<span>{t.short}<small>{t.nights}</small></span></a>
         ))}
       </div>
       <div class="hero-now enter" style="--d:.7s">
@@ -60,13 +67,6 @@ const steps = [
         <a class="btn btn-text enter" style="--d:1s; color:#fff" href="/stories/">Read the stories</a>
       </div>
     </div>
-  </section>
-
-  <!-- MAP -->
-  <section class="home-trips sec" data-theme="dark">
-    <h2 class="t-display sec-title words">Pick a place on the map.</h2>
-    <Atlas />
-    <div class="center"><a class="btn btn-solid" href="/expeditions/">See all expeditions</a></div>
   </section>
 
   <!-- MONTAGE -->
