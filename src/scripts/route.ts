@@ -48,7 +48,7 @@ function frame() {
         if (v > .985) done.add(k); if (v > 0) { head = p.getPointAtLength(v * len); moving = q < .97; }
       }
     });
-    marks.forEach(m => m.classList.toggle('on', done.has(m.dataset.at!)));
+    marks.forEach(m => m.classList.toggle('on', !m.dataset.at || done.has(m.dataset.at)));
     if (head && moving) { you.setAttribute('transform', `translate(${(head as DOMPoint).x} ${(head as DOMPoint).y})`); you.classList.add('on'); } else you.classList.remove('on');
     const on = Math.round(prog) - 1; rail.forEach((l, n) => { l.classList.toggle('on', n === on); l.classList.toggle('past', n < on); });
   }

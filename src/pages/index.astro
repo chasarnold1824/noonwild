@@ -3,29 +3,26 @@ import Base from '../layouts/Base.astro';
 import RowCard from '../components/RowCard.astro';
 import Atlas from '../components/Atlas.astro';
 import Montage from '../components/Montage.astro';
-import { allStories, unsplash, fmtDate, readingTime } from '../lib';
+import { allStories, fmtDate, readingTime } from '../lib';
 import { cdn } from '../img.mjs';
-import { withAutoDestinations, storyInDestination } from '../data/destinations';
+import { expeditions } from '../data/expeditions';
+import { cover, photos } from '../data/photos';
 
 const stories = await allStories();
 const featured = stories.find(s => s.data.featured && !s.data.draft) ?? stories[0];
 const list = stories.filter(s => s !== featured).slice(0, 4);
 
-// Hero carousel: every region that has at least one published story (so no card leads to an empty page).
-// Videos and crops per destination; a destination without an entry here shows its still image.
-const media: Record<string, { img?: string; pos?: string; vid?: string; alt?: string; vpos?: string; at?: number }> = {
-  'east-africa': { vid: '11528208/11528208-sd_540_960_30fps.mp4' },
-  'southern-africa': { vid: '18197398/18197398-sd_960_540_30fps.mp4', vpos: '40% 50%' },            // elephant herd at the water, filmed from a boat (Pexels)
-  'south-america': { pos: '52% 45%', vid: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/Pantanal_Jaguar_%28Panthera_onca%29.webm/Pantanal_Jaguar_%28Panthera_onca%29.webm.480p.vp9.webm', alt: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/Pantanal_Jaguar_%28Panthera_onca%29.webm/Pantanal_Jaguar_%28Panthera_onca%29.webm.360p.mpeg4.mov', vpos: '64% 40%', at: 10 },
-  'the-arctic': { vid: '34492362/14614694_960_540_30fps.mp4' },
-  antarctica: { pos: '40% 55%', vid: '6299729/6299729-hd_1076_1318_30fps.mp4', vpos: '50% 40%' },
-  'north-america': { img: unsplash('photo-1778704828743-31586fcea70d', 1200), vid: '3735933/3735933-sd_960_540_24fps.mp4', vpos: '66% 50%' },
-  'central-america': { vid: '17482885/17482885-sd_960_540_25fps.mp4', vpos: '55% 50%' },
-  oceania: { vid: '19714337/19714337-hd_1080_1920_30fps.mp4' },                            // driving toward Aoraki / Mount Cook, Ravish Maqsood (Pexels)
+// Hero carousel: the planned expeditions, so the first thing you see is somewhere you can go.
+// Trips with a clip that was filmed in that place play it in focus; the rest show their cover photo.
+const media: Record<string, { vid: string; vpos?: string; at?: number }> = {
+  yellowstone: { vid: '3735933/3735933-sd_960_540_24fps.mp4', vpos: '66% 50%' },
+  'south-africa': { vid: '18197398/18197398-sd_960_540_30fps.mp4', vpos: '40% 50%' },   // elephant herd at the water
+  iceland: { vid: '34492362/14614694_960_540_30fps.mp4' },
+  antarctica: { vid: '6299729/6299729-hd_1076_1318_30fps.mp4', vpos: '50% 40%' },
+  'new-zealand': { vid: '19714337/19714337-hd_1080_1920_30fps.mp4' },                     // driving toward Aoraki/Mount Cook, Ravish Maqsood (Pexels)
 };
-const destinations = withAutoDestinations(stories)
-  .filter(d => stories.some(s => storyInDestination(s.data.region, d)))
-  .map(d => ({ name: d.name, img: media[d.slug]?.img ?? d.img, pos: media[d.slug]?.pos ?? d.pos, href: `/destinations/${d.slug}/`, ...media[d.slug] }));
+const lead = ['yellowstone', 'galapagos', 'japan', 'south-africa', 'iceland', 'india', 'bali-sumba', 'antarctica', 'peru', 'bhutan', 'new-zealand', 'thailand'];
+const trips = lead.map(s => expeditions.find(e => e.slug === s)!).map(t => { const c = t.slug === 'yellowstone' ? photos.wolf : cover(t.slug); return { ...t, href: `/expeditions/${t.slug}/`, img: c.src, pos: c.pos ?? '50% 50%', short: t.slug === 'yellowstone' ? 'Yellowstone' : t.place, ...media[t.slug] }; });
 
 const why = [
   { n: '01', t: 'Every trip starts with a true story', p: 'Someone went first. We build the journey that puts you in their footsteps.', img: '/img/elephant.jpg', pos: '58% 40%' },
@@ -41,36 +38,39 @@ const steps = [
 ];
 ---
 <Base>
-  <!-- HERO: Noon's blurred-backdrop carousel -->
-  <section class="hero" data-theme="dark" id="destinations">
+  <!-- HERO: the planned expeditions, in Noon's blurred-backdrop carousel -->
+  <section class="hero" data-theme="dark" id="expeditions">
     <div class="hero-bg" aria-hidden="true">
-      {destinations.map((d, i) => <img src={cdn(d.img, 1200)} alt="" class:list={{ on: i === 0 }} loading={i < 2 ? 'eager' : 'lazy'}>)}
+      {trips.map((t, i) => <img src={cdn(t.img, 1200)} alt="" class:list={{ on: i === 0 }} loading={i < 2 ? 'eager' : 'lazy'}>)}
       <video class="bg-vid" muted loop playsinline preload="none"></video>
     </div>
     <div class="hero-body">
-      <p class="carousel-label enter" style="--d:.2s">Featured destinations</p>
-      <div class="carousel enter" style="--d:.28s" aria-label="Featured destinations">
-        {destinations.map((d, i) => (
-          <a class="c-card" href={d.href} data-i={i}><img src={cdn(d.img, 800)} alt={d.name} style={`object-position:${(d as any).pos ?? '50% 50%'}`}>{(d as any).vid && <video muted loop playsinline preload="none" aria-hidden="true" data-src={(d as any).vid.startsWith('http') ? (d as any).vid : `https://videos.pexels.com/video-files/${(d as any).vid}`} data-at={(d as any).at ?? 0} data-alt={(d as any).alt} style={`object-position:${(d as any).vpos ?? '50% 50%'}`}></video>}<span>{d.name}</span></a>
+      <h1 class="t-h1 enter" style="--d:.15s">Go where the explorers went.</h1>
+      <p class="hero-sub enter" style="--d:.35s">Twelve expeditions, planned and ready to request.</p>
+      <div class="carousel enter" style="--d:.45s" aria-label="Expeditions">
+        {trips.map((t, i) => (
+          <a class="c-card" href={t.href} data-i={i} aria-label={`${t.name}, ${t.place}, ${t.nights}`}><img src={cdn(t.img, 800)} alt="" style={`object-position:${t.pos}`}>{t.vid && <video muted loop playsinline preload="none" aria-hidden="true" data-src={`https://videos.pexels.com/video-files/${t.vid}`} data-at={t.at ?? 0} style={`object-position:${t.vpos ?? '50% 50%'}`}></video>}<span>{t.short}<small>{t.nights}</small></span></a>
         ))}
       </div>
-      <h1 class="t-h1 enter" style="--d:.45s">Go where the explorers went.</h1>
+      <div class="hero-now enter" style="--d:.7s">
+        {trips.map((t, i) => <a href={t.href} class:list={{ on: i === 0 }} tabindex={i === 0 ? undefined : -1}><b>{t.name}</b><i>{t.route}</i></a>)}
+      </div>
       <div class="hero-actions">
-        <a class="btn btn-text enter" style="--d:.88s; color:#fff" href="/stories/">Read the stories</a>
-        <a class="btn btn-solid enter" style="--d:1s" href="/plan/">Get started</a>
+        <a class="btn btn-solid enter" style="--d:.9s" href="/expeditions/">See all expeditions</a>
+        <a class="btn btn-text enter" style="--d:1s; color:#fff" href="/stories/">Read the stories</a>
       </div>
     </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="home-trips sec" data-theme="dark">
+    <h2 class="t-display sec-title words">Pick a place on the map.</h2>
+    <Atlas />
+    <div class="center"><a class="btn btn-solid" href="/expeditions/">See all expeditions</a></div>
   </section>
 
   <!-- MONTAGE -->
   <Montage />
-
-  <!-- EXPEDITIONS -->
-  <section class="home-trips sec" data-theme="dark">
-    <h2 class="t-display sec-title words">Twelve routes into the wild.</h2>
-    <Atlas />
-    <div class="center"><a class="btn btn-solid" href="/expeditions/">See all expeditions</a></div>
-  </section>
 
   <!-- WHY: sticky stacked image cards -->
   <section class="stack" style={`--n:${why.length}`} data-theme="dark">
@@ -143,6 +143,7 @@ const steps = [
   <script>
     // Hero carousel: Noon-style centered rotation with blurred backdrop crossfade
     const cards = Array.from(document.querySelectorAll<HTMLElement>('.c-card'));
+    const now = Array.from(document.querySelectorAll<HTMLElement>('.hero-now a'));
     const bgs = Array.from(document.querySelectorAll<HTMLElement>('.hero-bg img'));
     let active = 0, timer: number | undefined;
     const n = cards.length;
@@ -159,6 +160,7 @@ const steps = [
         c.tabIndex = a > 2 ? -1 : 0;
       });
       bgs.forEach((b, i) => b.classList.toggle('on', i === active));
+      now.forEach((l, i) => { l.classList.toggle('on', i === active); l.tabIndex = i === active ? 0 : -1; });
       syncVideos();
     }
     // Card videos: only the cards near the centre load and play; the photo shows until a frame is ready.

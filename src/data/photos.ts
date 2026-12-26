@@ -1,11 +1,13 @@
 // Photography for the expedition pages. None of these appear in the stories. `credit` shows on the page and links to `source`.
 // Hotel images belong to the properties: confirm permission with each one before publishing. `license` is required for CC images.
+import { tripPhotos } from './trip-photos';
 export type Photo = { src: string; alt: string; credit: string; source: string; license?: [string, string]; pos?: string };
 const nps = (id: string) => ({ src: `https://npgallery.nps.gov/GetAsset/${id}/original.jpg?`, source: `https://npgallery.nps.gov/AssetDetail/${id}` });
 const lodges = 'https://www.yellowstonenationalparklodges.com/lodgings/hotel/old-faithful-snow-lodge/';
 const oo = 'https://galeriemagazine.com/hotel-of-the-week-oneonly-moonlight-basin-montana/';
 const ooSrc = (n: string) => `https://cdn.galeriemagazine.com/wp-content/uploads/2026/01/OneOnly-Moonlight-Basin_${n}.jpg`;
-export const photos = {
+export const photos: Record<string, Photo> = {
+  ...tripPhotos,
   // Yellowstone page
   wolf: { ...nps('e84039aa-599e-47f6-9f8f-ddd0b309ee59'), src: '/img/expeditions/wolf.jpg', alt: 'A black wolf walking through fresh snow below snow-loaded trees in Yellowstone.', credit: 'NPS / Jacob W. Frank' },
   lamar: { ...nps('a11ac77b-6b0d-4416-9861-3d3e49355c01'), src: '/img/expeditions/lamar.jpg', alt: 'Pink alpenglow on the peaks above the snow-covered Lamar Valley.', credit: 'NPS / Neal Herbert', pos: '30% 100%' },
@@ -31,5 +33,5 @@ export const photos = {
   thailand: { src: 'https://www.fourseasons.com/alt/img-opt/~70.1530.0,0000-170,4605-3000,0000-1687,5000/publish/content/dam/fourseasons/images/web/KOH/KOH_760_original.jpg', alt: 'Sunset over the bay from a pool villa on Koh Samui.', credit: 'Four Seasons Koh Samui', source: 'https://www.fourseasons.com/kohsamui/photos-and-videos/', pos: '60% 50%' },
   'bali-sumba': { src: 'https://nihi.com/wp-content/uploads/2026/11/nihi-sumba-aerial.jpg', alt: 'Surf rolling onto the long beach below NIHI Sumba.', credit: 'NIHI Sumba', source: 'https://nihi.com/' },
   antarctica: { src: 'https://cdn.sanity.io/images/kq9qn5zn/production/e8f4017af2a82d33033eccb471f753fc573fb1e4-1750x1080.png', alt: 'Two cyclists on the ice beside the pods of White Desert\'s Echo camp.', credit: 'White Desert', source: 'https://white-desert.com/camps/echo-base', pos: '40% 70%' },
-} satisfies Record<string, Photo> as Record<string, Photo>;
+};
 export const cover = (slug: string): Photo => photos[slug === 'yellowstone' ? 'lamar' : slug];

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { allStories, fmtDate, readingTime } from '../../lib';
 import { expeditions } from '../../data/expeditions';
+import TripCard from '../../components/TripCard.astro';
 import { cover } from '../../data/photos';
 import { cdn } from '../../img.mjs';
 import { withAutoDestinations, storyInDestination } from '../../data/destinations';
@@ -29,6 +30,7 @@ items.forEach((item, i) => {
   const row = Math.floor(i / COLS);
   cols[c].push({ item, tall: (c + row) % 2 === 0 });
 });
+const trips = expeditions.filter(t => t.page && t.regions.includes(dest.slug));
 ---
 <Base title={dest.name} description={dest.blurb} image={dest.img}>
   <div class="container dest-page" data-theme="dark">
@@ -46,7 +48,8 @@ items.forEach((item, i) => {
   </div>}
 
   <div class="container dest-main" data-theme="dark">
-    {expeditions.filter(t => t.page && t.regions.includes(dest.slug)).map(t => (
+    {trips.length > 1 && <div class="dest-trips"><div class="trip-grid">{trips.map((t, i) => <TripCard trip={t} d={`${(i % 3) * .08}s`} />)}</div></div>}
+    {trips.length === 1 && trips.map(t => (
       <div class="dest-trips reveal"><a class="dest-trip" href={`/expeditions/${t.slug}/`}>
         <span class="ti-pic"><img src={cdn(cover(t.slug).src, 1600)} alt={cover(t.slug).alt} style={`object-position:${cover(t.slug).pos ?? '50% 50%'}`}><span class="trip-mini" aria-hidden="true"><img src={`/img/maps/card-${t.slug}.jpg`} alt=""></span><span class="ph-credit">{cover(t.slug).credit}</span></span>
         <span><span class="ti-kick">Signature expedition</span><span class="serif t-display">{t.name}.</span><span class="ti-route">{t.route}. {t.nights}, {t.season}.</span><span class="btn btn-dark">See the route</span></span>

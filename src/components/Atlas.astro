@@ -9,6 +9,7 @@ import { expeditions } from '../data/expeditions';
     return <Tag class:list={['pin', { left: t.side === 'l' }]} style={`left:${t.x}%;top:${t.y}%;--i:${i};--px:${t.x}%`} href={t.page ? `/expeditions/${t.slug}/` : undefined}><i>{i + 1}</i><b>{t.place}</b></Tag>;
   })}</div>
 </div>
+<ol class="atlas-key">{expeditions.map((t, i) => <li><a href={`/expeditions/${t.slug}/`}><i>{i + 1}</i>{t.slug === 'yellowstone' ? 'Yellowstone' : t.place}</a></li>)}</ol>
 <script>
   const a = document.getElementById('atlas');
   if (a) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { a.classList.add('is-on'); o.disconnect(); } }, { threshold: .25 }).observe(a);

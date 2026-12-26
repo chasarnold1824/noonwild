@@ -4,13 +4,13 @@ import { expeditions } from '../data/expeditions';
 import { cover } from '../data/photos';
 import { cdn } from '../img.mjs';
 interface Props { story: string; }
-const t = expeditions.find(e => e.story === Astro.props.story && e.page);
+const t = expeditions.find(e => (e.story === Astro.props.story || e.near === Astro.props.story) && e.page);
 ---
 {t && (
   <a class="trip-inset" href={`/expeditions/${t.slug}/`}>
     <span class="ti-pic"><img src={cdn(cover(t.slug).src, 1200)} alt={cover(t.slug).alt} loading="lazy" style={`object-position:${cover(t.slug).pos ?? '50% 50%'}`}><span class="trip-mini" aria-hidden="true"><img src={`/img/maps/card-${t.slug}.jpg`} alt="" loading="lazy"></span><span class="ph-credit">{cover(t.slug).credit}</span></span>
     <span class="ti-copy">
-      <span class="ti-kick">Travel this story</span>
+      <span class="ti-kick">{t.near ? 'Where to go next' : 'Travel this story'}</span>
       <span class="serif ti-name">{t.name}.</span>
       <span class="ti-route">{t.route}. {t.nights}, {t.season}.</span>
       <span class="btn btn-dark">See the expedition</span>

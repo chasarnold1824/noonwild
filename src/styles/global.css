@@ -73,7 +73,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 400; font-vari
 .header-nav { display: flex; align-items: center; gap: 4px; }
 .header-nav .btn-text { padding-inline: 10px; font-size: 15px; }
 .is-compact .site-header-inner { padding-block: 12px; }
-@media (max-width: 767px) { .header-nav .btn-text { display: none; } .site-header .btn { font-size: 13px; padding: 8px 14px 9px; border-radius: 22px; } }
+@media (max-width: 767px) { .header-nav .btn-text:not(.nav-key) { display: none; } .site-header .btn { font-size: 13px; padding: 8px 14px 9px; border-radius: 22px; } }
 @media (min-width: 768px) { .site-header-inner { padding-block: 24px; } .logo { height: 21.6px; } .is-compact .site-header-inner { padding-block: 14px; } .is-compact .logo { height: 20px; } }
 .site-header.is-compact.over-dark { background: rgba(24,41,31,.55); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
 .site-header.over-light { color: var(--ink); }
@@ -444,6 +444,8 @@ a.pin:hover i { transform: scale(1.25); }
 .leg .draw { stroke: #fff; stroke-width: 40; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; }
 .leg .case { stroke: #fbf5e6; stroke-width: calc(17px * var(--mk)); opacity: .92; } .leg .line { stroke: #B3261E; stroke-width: calc(8.5px * var(--mk)); }
 .leg.coach .line { stroke-dasharray: .1 19; stroke-width: calc(11px * var(--mk)); }
+.leg.fly .line { stroke-dasharray: 24 17; } .leg.fly .case { opacity: .55; } .leg.boat .line { stroke-dasharray: .1 17; } .leg.rail .line { stroke-dasharray: 34 8; }
+.trip-note { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 15px; line-height: 24px; }
 .mark { opacity: .0; transition: opacity .5s; } .mark > * { transform: scale(calc(var(--mk) * .4)); transition: transform .7s cubic-bezier(.2,1.6,.4,1); }
 .mark.on { opacity: 1; } .mark.on > * { transform: scale(var(--mk)); }
 .mark .ring { fill: #fbf5e6; } .mark .dot { fill: #B3261E; } .mark .lamar { fill: #fbf5e6; stroke: #B3261E; stroke-width: 8; }
@@ -488,3 +490,21 @@ a.pin:hover i { transform: scale(1.25); }
 .trip-hero .px img.wolf-pos { object-position: 78% 32%; } @media (max-width: 700px) { .trip-hero .px img.wolf-pos { object-position: 57% 40%; } }
 @media (min-width: 900px) { .step:last-child { align-items: flex-end; padding-bottom: 14vh; } }
 .trip-stats { display: flex; flex-wrap: wrap; align-items: baseline; list-style: none; margin: 0; padding: 0; font-size: 17px; color: var(--on-dark); } .trip-stats li { display: flex; align-items: baseline; gap: 7px; padding-right: 20px; margin-right: 20px; border-right: 1px solid rgba(243,235,219,.35); line-height: 1.5; } .trip-stats li:last-child { border: 0; margin: 0; padding: 0; } .trip-stats b { font: 500 27px/1 "Fraunces Variable", serif; } @media (max-width: 420px) { .trip-stats { font-size: 15px; } .trip-stats li { padding-right: 12px; margin-right: 12px; } }
+
+/* Home hero: trips first */
+.hero-sub { margin-top: -14px; color: var(--on-dark); font-size: 19px; line-height: 28px; padding-inline: var(--gutter); }
+.hero .c-card span { display: grid; gap: 1px; line-height: 1.2; } .hero .c-card small { font-size: 12px; opacity: .85; }
+.hero-now { display: grid; width: 100%; padding-inline: var(--gutter); }
+.hero-now a { grid-area: 1/1; display: grid; justify-items: center; gap: 4px; color: var(--on-dark); opacity: 0; pointer-events: none; transition: opacity .5s; }
+.hero-now a.on { opacity: 1; pointer-events: auto; } .hero-now b { font: 400 26px/1.15 "Fraunces Variable", serif; letter-spacing: -.01em; } .hero-now i { font-style: normal; font-size: 15px; color: var(--on-dark-2); }
+.hero-now a:hover b { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.hero .hero-actions { flex-wrap: wrap; justify-content: center; }
+.dest-trips .trip-grid { margin: 0; }
+.hero-now a { align-content: start; }
+.dest-trips .trip-place { color: #D9B76E; } .dest-trips .trip-route { color: var(--on-dark-2); }
+.atlas-key { display: none; }
+@media (max-width: 767px) {
+  .atlas-key { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .atlas-key a { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid rgba(243,235,219,.18); color: var(--on-dark); font-size: 16px; }
+  .atlas-key i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #B3261E; color: #fff; font: 600 12px/1 var(--font-sans); }
+}

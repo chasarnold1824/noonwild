@@ -1,0 +1,117 @@
+---
+// One page per expedition. Copy lives in data/itineraries.ts, the route and camera moves in data/routes/<slug>.json.
+import Base from '../../layouts/Base.astro';
+import TripCard from '../../components/TripCard.astro';
+import PhotoCredits from '../../components/PhotoCredits.astro';
+import { expeditions } from '../../data/expeditions';
+import { itineraries } from '../../data/itineraries';
+import { photos as ph, cover, type Photo } from '../../data/photos';
+import { cdn } from '../../img.mjs';
+const routes = import.meta.glob<any>('../../data/routes/*.json', { eager: true, import: 'default' });
+export const getStaticPaths = () => expeditions.filter(e => e.page).map(e => ({ params: { slug: e.slug } }));
+const { slug } = Astro.params as { slug: string };
+const at = expeditions.findIndex(e => e.slug === slug), n = expeditions.length;
+const t = itineraries[slug], r = routes[`../../data/routes/${slug}.json`];
+const more = [1, 2, 3].map(i => expeditions[(at + i) % n]);
+const pic = (k: string): Photo => { if (!ph[k]) throw new Error(`No photo "${k}" (${slug})`); return ph[k]; };
+const pos = (k: string) => `object-position:${pic(k).pos ?? '50% 50%'}`;
+const used = [t.hero, t.story?.img, ...t.days.map(d => d.img), ...t.stays.map(s => s.img), t.ctaImg].filter(Boolean) as string[];
+if (t.days.length !== r.days.length) throw new Error(`${slug}: ${t.days.length} days of copy, ${r.days.length} on the map`);
+const legs = Object.entries(r.legs) as [string, { m: string; d: string }][];
+const plan = `/plan/?trip=${slug}`, map = slug === 'yellowstone' ? 'ys-base' : `base-${slug}`;
+const stat = (s: string) => /^\d/.test(s) ? s.replace(/^(\d+)/, '<b>$1</b>') : s;
+---
+<Base title={t.title} description={t.seo} image={pic(t.hero).src}>
+  <header class="story-hero trip-hero" data-theme="dark">
+    <div class="px"><img src={cdn(pic(t.hero).src, 2400)} alt={pic(t.hero).alt} class:list={{ 'wolf-pos': slug === 'yellowstone' }} style={slug === 'yellowstone' ? undefined : pos(t.hero)}></div>
+    <div class="scrim"></div>
+    <div class="container in">
+      <p class="crumb enter" style="--d:.08s"><a href="/">Home</a> / <a href="/expeditions/">Expeditions</a> / {t.crumb}</p>
+      <h1 class="t-h1 words is-visible" style="--d:.16s">{t.title}.</h1>
+      <p class="trip-dek enter" style="--d:.55s">{t.dek}</p>
+      <ul class="trip-stats enter" style="--d:.65s">{t.stats.map(s => <li set:html={stat(s)} />)}</ul>
+      <div class="hero-actions enter" style="--d:.75s"><a class="btn btn-solid" href={plan}>Request this trip</a><a class="btn btn-glass" href="#route">See the itinerary</a></div>
+    </div>
+  </header>
+
+  <section class="light-band" data-theme="light">
+    <div class="container trip-intro">
+      <div>
+        <h2 class="t-display words">{t.h2}</h2>
+        {t.lead.map(p => <p class="lead reveal">{p}</p>)}
+      </div>
+      <dl class="facts reveal">{t.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+    {t.story && <div class="container" style="padding-bottom:120px">
+      <a class="story-link reveal" href={`/stories/${t.story.id}/`}>
+        <img src={cdn(pic(t.story.img).src, 1400)} alt={pic(t.story.img).alt} loading="lazy" style={pos(t.story.img)}>
+        <span><span class="ti-kick">{t.story.kick}</span><span class="serif t-display">{t.story.name}</span><span class="sl-p">{t.story.p}</span><span class="btn btn-dark">Read the story</span></span>
+      </a>
+    </div>}
+  </section>
+
+  <section class="route" id="route" data-theme="light" aria-label="Day by day route">
+    <div class="route-stage">
+      <div class="route-cam">
+        <img src={`/img/maps/${map}.jpg`} alt={`Relief map of the route: ${expeditions[at].route}.`} width="3840" height="2160">
+        <svg viewBox="0 0 3840 2160" aria-hidden="true">
+          {legs.map(([k, l]) => <g class={`leg ${l.m}`} data-leg={k}>
+            <mask id={`m-${k}`} maskUnits="userSpaceOnUse" x="0" y="0" width="3840" height="2160"><path class="draw" d={l.d} pathLength="1" /></mask>
+            <g mask={`url(#m-${k})`}><path class="case" d={l.d} /><path class="line" d={l.d} /></g>
+          </g>)}
+          {r.marks.map(([p, num, name, sub, leg, side]) => <g class="mark" data-at={leg} transform={`translate(${r.pts[p].join(' ')})`}>
+            {num ? <><circle r="34" class="halo" /><circle r="33" class="ring" /><circle r="28" class="dot" /><text y="13" class="mk-n">{num}</text></> : <circle r="13" class="lamar" />}
+            <text x={side * (num ? 50 : 30)} y="2" class={num ? 'mk-h' : 'mk-t'} text-anchor={side > 0 ? 'start' : 'end'}>{name}</text><text x={side * (num ? 50 : 30)} y={num ? 38 : 36} class="mk-s" text-anchor={side > 0 ? 'start' : 'end'}>{sub}</text>
+          </g>)}
+          <g class="you"><circle r="46" class="you-p" /><circle r="17" class="you-d" /></g>
+        </svg>
+      </div>
+      <div class="route-vig" aria-hidden="true"></div>
+      {t.snow && <canvas class="snow" aria-hidden="true"></canvas>}
+      <ol class="route-rail" aria-hidden="true">{t.days.map((d, i) => <li data-i={i}>{d.n}</li>)}</ol>
+    </div>
+    <div class="route-steps">
+      <div class="step step-title"><div class="card-paper title"><p class="ti-kick">{t.kick}</p><h2 class="t-display">Follow the route.</h2><p>Scroll, and the map takes you there.</p></div></div>
+      {t.days.map((d, i) => <div class="step" data-i={i}><article class="card-paper">
+        {d.img && <img src={cdn(pic(d.img).src, 900)} alt={pic(d.img).alt} loading="lazy" style={pos(d.img)}>}
+        <p class="ti-kick">{d.n}</p><h3>{d.t}</h3><p>{d.p}</p>
+        {(d.stay || d.meals) && <p class="step-meta">{d.stay && <span><b>Stay</b> {d.stay}</span>}{d.meals && <span><b>Meals</b> {d.meals}</span>}</p>}
+      </article></div>)}
+    </div>
+  </section>
+
+  <section class="stays" data-theme="dark">
+    <div class="container">
+      <h2 class="t-display words">Where you sleep.</h2>
+      <div class="stay-grid">{t.stays.map((s, i) => <article class="stay reveal" style={`--d:${i * .1}s`}>
+        <div class="stay-pic"><img src={cdn(pic(s.img).src, 1200)} alt={pic(s.img).alt} loading="lazy" style={pos(s.img)}><i>{i + 1}</i><span class="ph-credit">{pic(s.img).credit}</span></div>
+        <p class="ti-kick">{s.n}</p><h3 class="t-feature">{s.t}</h3><p class="stay-w">{s.w}</p><p>{s.p}</p>
+      </article>)}</div>
+    </div>
+  </section>
+
+  <section class="light-band sec" data-theme="light">
+    <div class="trip-details">
+      <h2 class="t-display words">The details.</h2>
+      <div class="reveal"><h3>What's included</h3><ul class="takeaways">{t.inc.map(x => <li>{x}</li>)}</ul></div>
+      <div class="reveal" style="--d:.08s"><h3>Not included</h3><ul class="takeaways off">{t.exc.map(x => <li>{x}</li>)}</ul>{t.note && <p class="trip-note">{t.note}</p>}</div>
+    </div>
+  </section>
+
+  <section class="light-band sec" data-theme="light" style="padding-top:0">
+    <h2 class="t-display sec-title words" style="max-width:none">Where next.</h2>
+    <div class="trip-grid">{more.map((m, i) => <TripCard trip={m} d={`${i * .08}s`} />)}</div>
+    <div class="center"><a class="btn btn-soft" href="/expeditions/">See all expeditions</a></div>
+    <PhotoCredits list={[...used.map(pic), ...more.map(m => cover(m.slug))]} />
+  </section>
+
+  <section class="final-cta" data-theme="dark">
+    <img src={cdn(pic(t.ctaImg).src, 2400)} alt="" loading="lazy" style={slug === 'yellowstone' ? 'object-position:40% 100%' : pos(t.ctaImg)}>
+    <div class="in"><h2 class="t-display words">{t.cta}</h2><a class="btn btn-solid reveal" style="--d:.3s" href={plan}>Request this trip</a></div>
+  </section>
+
+  <script type="application/json" id="route-days" set:html={JSON.stringify(r.days)}></script>
+  <script>
+    import '../../scripts/route.ts';
+  </script>
+</Base>
