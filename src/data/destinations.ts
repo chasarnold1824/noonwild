@@ -7,7 +7,7 @@ import { unsplash } from '../lib';
 export const destinations: (Omit<Destination, 'img' | 'pos'> & { img?: string; pos?: string })[] = [
   { slug: 'east-africa', name: 'East Africa', regions: ['East Africa', 'Kenya', 'Tanzania', 'Rwanda', 'Uganda'], img: '/img/lions-greeting.jpg', pos: '62% 50%',
     blurb: "Mountain gorillas in Rwanda and Uganda, the Nile at Murchison Falls, and classic safari country in Kenya and Tanzania." },
-  { slug: 'southern-africa', name: 'Southern Africa', regions: ['Southern Africa', 'Botswana', 'Namibia', 'Zambia', 'Zimbabwe', 'South Africa'], img: unsplash('photo-1759252973843-957dc1b5e0e5', 1600), pos: '50% 55%', // mokoros in the Okavango Delta, Ed Wingate / Unsplash
+  { slug: 'southern-africa', name: 'Southern Africa', regions: ['Southern Africa', 'Botswana', 'Namibia', 'Zambia', 'Zimbabwe', 'South Africa', 'Madagascar'], img: unsplash('photo-1759252973843-957dc1b5e0e5', 1600), pos: '50% 55%', // mokoros in the Okavango Delta, Ed Wingate / Unsplash
     blurb: 'The Okavango Delta, the dunes of the Namib, walking safaris in Zambia, and some of the most exclusive camps in Africa.' },
   { slug: 'south-america', name: 'South America', regions: ['South America', 'The Pantanal', 'Pantanal', 'Patagonia', 'Galápagos', 'Galapagos', 'Peru', 'Brazil', 'Chile', 'Argentina', 'Ecuador'], img: unsplash('photo-1595600896602-6b9052fe0c5b', 1600), pos: '52% 45%',
     blurb: 'Jaguars in the Pantanal, the granite towers of Patagonia, and the Galápagos, where the wildlife never learned to fear people.' },
