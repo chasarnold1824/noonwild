@@ -34,4 +34,4 @@ export const photos: Record<string, Photo> = {
   'bali-sumba': { src: 'https://nihi.com/wp-content/uploads/2026/11/nihi-sumba-aerial.jpg', alt: 'Surf rolling onto the long beach below NIHI Sumba.', credit: 'NIHI Sumba', source: 'https://nihi.com/' },
   antarctica: { src: 'https://cdn.sanity.io/images/kq9qn5zn/production/9a7271308285617ec9f11adc8e7705f8b70e28da-2000x1333.jpg?w=2000', alt: 'Two emperor penguin chicks at Atka Bay, one with its flippers out.', credit: 'White Desert', source: 'https://white-desert.com/stay/trips/early-emperor-penguins', pos: '48% 40%' },
 };
-export const cover = (slug: string): Photo => photos[slug === 'yellowstone' ? 'lamar' : slug];
+export const cover = (slug: string): Photo => photos[slug === 'yellowstone' ? 'wolf' : slug];
