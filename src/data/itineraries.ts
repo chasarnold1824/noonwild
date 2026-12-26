@@ -117,7 +117,7 @@ export const itineraries: Record<string, Itinerary> = {
     ],
     stays: [
       { n: 'Nights 1 to 3', t: 'Capella Ubud', w: 'Keliki, near Ubud', p: 'Tents built among the trees by the designer Bill Bensley, each with its own pool.', img: 'capellavalley' },
-      { n: 'Nights 4 to 6', t: 'NIHI Sumba', w: 'Nihiwatu Beach, Sumba', p: 'Villas above a long private-feeling beach with its own surf break and a stable of horses.', img: 'nihihorses' },
+      { n: 'Nights 4 to 6', t: 'NIHI Sumba', w: 'Nihiwatu Beach, Sumba', p: 'Villas above a long beach with its own surf break and a stable of horses.', img: 'nihihorses' },
       { n: 'Night 7', t: 'Raffles Bali', w: 'Jimbaran, Bali', p: 'A small resort of pool villas on a hillside, all facing the sunset. Bulgari Resort Bali is the alternative.', img: 'raffles' },
     ],
     inc: ['Seven nights in the hotels above', 'Daily breakfast and most meals, with all meals at NIHI', 'Flights between Bali and Sumba', 'Private guides', 'Temple and village visits', 'Private transfers throughout'],
