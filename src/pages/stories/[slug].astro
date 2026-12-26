@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import StoryCard from '../../components/StoryCard.astro';
 import { allStories, readingTime, fmtDate } from '../../lib';
+import TripInset from '../../components/TripInset.astro';
 import { cdn } from '../../img.mjs';
 
 export async function getStaticPaths() {
@@ -62,6 +63,7 @@ const url = new URL(`/stories/${story.id}/`, Astro.site).toString();
                 {d.faq.map(f => <div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>)}
               </section>
             )}
+            <TripInset story={story.id} />
             <p class="closer">Tell a Noon Wild advisor which story pulled you in, and we will build the trip around it. <a href={`/plan/?story=${story.id}`}>Start the conversation.</a></p>
           </div>
 

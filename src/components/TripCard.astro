@@ -1,0 +1,19 @@
+---
+import type { Expedition } from '../data/expeditions';
+import { cover, photos } from '../data/photos';
+import { cdn } from '../img.mjs';
+interface Props { trip: Expedition; d?: string; }
+const { trip: t, d = '0s' } = Astro.props;
+const c = t.slug === 'yellowstone' ? photos.wolf : cover(t.slug);
+const Tag = t.page ? 'a' : 'div';
+---
+<Tag class:list={['trip-card', 'reveal', { soon: !t.page }]} style={`--d:${d}`} href={t.page ? `/expeditions/${t.slug}/` : undefined}>
+  <div class="trip-map"><img src={cdn(c.src, 1000)} alt={c.alt} loading="lazy" style={`object-position:${c.pos ?? '50% 50%'}`}><span class="trip-mini" aria-hidden="true"><img src={`/img/maps/card-${t.slug}.jpg`} alt="" loading="lazy"></span><span class="ph-credit">{c.credit}</span>{t.tag && <span class="pill">{t.tag}</span>}</div>
+  <div class="trip-copy">
+    <p class="trip-place">{t.place}</p>
+    <h3 class="t-feature">{t.name}</h3>
+    <p class="trip-hook">{t.hook}</p>
+    <p class="trip-route">{t.route}</p>
+    <p class="trip-meta"><span>{t.nights}</span><span>{t.season}</span></p>
+  </div>
+</Tag>
