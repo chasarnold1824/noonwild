@@ -1,0 +1,54 @@
+---
+// One quiet page that credits every photo, video and map on the site. Built from the same data the pages use.
+import Base from '../../layouts/Base.astro';
+import { allStories, storyUrl } from '../../lib';
+import { expeditions } from '../../data/expeditions';
+import { itineraries } from '../../data/itineraries';
+import { cover, photos, type Photo } from '../../data/photos';
+import { tripClips, montageClips, pexelsPage } from '../../data/clips';
+
+const stories = await allStories();
+const trips = expeditions.filter(t => t.page).map(t => {
+  const it = itineraries[t.slug];
+  const keys = [it.hero, it.story?.img, ...it.days.map(d => d.img), ...it.stays.map(s => s.img), it.ctaImg].filter(Boolean) as string[];
+  const list = [cover(t.slug), ...keys.map(k => photos[k])].filter((p, i, a): p is Photo => !!p && a.findIndex(q => q?.src === p.src) === i);
+  return { ...t, list };
+});
+const clean = (s: string) => s.replace(/\.$/, '');
+---
+<Base title="Photo and video credits" description="Credits for the photographs, videos and maps on Noon Wild." light>
+  <div class="credits" data-theme="light">
+    <h1 class="t-h2">Credits.</h1>
+    <p>Thank you to the photographers, filmmakers, hotels and parks whose work appears on this site. Images may be cropped. If something here is yours and you would like it changed or removed, write to <a href="mailto:hello@noonwild.com">hello@noonwild.com</a>.</p>
+
+    <h2 class="serif">Expeditions</h2>
+    {trips.map(t => (
+      <Fragment>
+        <h3><a href={`/expeditions/${t.slug}/`}>{t.name}</a></h3>
+        <ul>{t.list.map(p => <li>{clean(p.alt)}: <a href={p.source} rel="noopener" target="_blank">{p.credit}</a>{p.license && <Fragment> (<a href={p.license[1]} rel="noopener license" target="_blank">{p.license[0]}</a>)</Fragment>}</li>)}</ul>
+      </Fragment>
+    ))}
+
+    <h2 class="serif">Stories</h2>
+    <p>Lead photographs are listed here. Every other picture is credited in its caption.</p>
+    <ul>{stories.map((s: any) => <li><a href={storyUrl(s)}>{clean(s.data.title)}</a>: {s.data.imageSourceUrl ? <a href={s.data.imageSourceUrl} rel="noopener" target="_blank">{clean(s.data.imageCredit)}</a> : clean(s.data.imageCredit)}</li>)}</ul>
+
+    <h2 class="serif">Homepage and destinations</h2>
+    <ul>
+      <li>Elephant, lions, bighorn sheep, elk and Mammoth Hot Springs: Chas Arnold</li>
+      <li>Lodge in the Pantanal: <a href="https://www.caiman.com.br/en/accommodations/casa-caiman/" rel="noopener" target="_blank">Caiman</a></li>
+      <li>Destination photographs: <a href="https://unsplash.com/" rel="noopener" target="_blank">Unsplash</a>, Chas Arnold, and the lead photographs of the stories above</li>
+    </ul>
+
+    <h2 class="serif">Video</h2>
+    <ul>
+      {expeditions.filter(t => tripClips[t.slug]).map(t => { const c = tripClips[t.slug]; return (
+        <li>{c.what}: <a href={c.page ?? pexelsPage(c.vid)} rel="noopener" target="_blank">{c.by ? `${c.by}, ` : ''}{c.page ? 'Wikimedia Commons' : 'Pexels'}</a>{c.license && <Fragment> (<a href={c.license[1]} rel="noopener license" target="_blank">{c.license[0]}</a>)</Fragment>}</li>
+      ); })}
+      <li>Homepage film: Pexels, clips {montageClips.map((c, i) => <Fragment>{i > 0 && ', '}<a href={pexelsPage(c.src)} rel="noopener" target="_blank" aria-label={`Pexels clip ${i + 1}`}>{i + 1}</a></Fragment>)}</li>
+    </ul>
+
+    <h2 class="serif">Maps</h2>
+    <p>Drawn by Noon Wild from SRTM30 PLUS elevation data and <a href="https://www.naturalearthdata.com/" rel="noopener" target="_blank">Natural Earth</a>.</p>
+  </div>
+</Base>

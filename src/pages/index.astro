@@ -6,30 +6,16 @@ import { allStories, fmtDate, readingTime } from '../lib';
 import { cdn } from '../img.mjs';
 import { expeditions } from '../data/expeditions';
 import { cover, photos } from '../data/photos';
+import { tripClips, clipSrc } from '../data/clips';
 
 const stories = await allStories();
 const featured = stories.find(s => s.data.featured && !s.data.draft) ?? stories[0];
 const list = stories.filter(s => s !== featured).slice(0, 4);
 
 // Hero carousel: the planned expeditions, so the first thing you see is somewhere you can go.
-// Every trip plays a clip in focus. A bare path is a Pexels file; full URLs come from Wikimedia Commons (credited in the footer).
-const commons = 'https://upload.wikimedia.org/wikipedia/commons/transcoded/';
-const media: Record<string, { vid: string; vpos?: string; at?: number; alt?: string }> = {
-  yellowstone: { vid: '3735933/3735933-sd_960_540_24fps.mp4', vpos: '66% 50%' },
-  galapagos: { vid: commons + 'b/be/Marine_iguana_in_the_Galapagos.webm/Marine_iguana_in_the_Galapagos.webm.1080p.vp9.webm', alt: commons + 'b/be/Marine_iguana_in_the_Galapagos.webm/Marine_iguana_in_the_Galapagos.webm.360p.mpeg4.mov', at: 5 }, // swimming beside a marine iguana, Nobsch
-  japan: { vid: '20666881/20666881-hd_720_1280_60fps.mp4' },                               // through the gates at Fushimi Inari, Kyoto (Pexels)
-  'south-africa': { vid: '18197398/18197398-sd_960_540_30fps.mp4', vpos: '40% 50%' },      // elephant herd at the water
-  iceland: { vid: '34492362/14614694_960_540_30fps.mp4' },
-  india: { vid: '30214834/12953737_960_540_60fps.mp4', vpos: '66% 50%' },                  // Bengal tiger on a forest road, Bharath Kumar Venkatesh
-  'bali-sumba': { vid: '29781865/12797147_960_540_30fps.mp4' },                            // Bali rice terraces from the air
-  antarctica: { vid: commons + '8/8f/Life_in_the_Colony.ogv/Life_in_the_Colony.ogv.1080p.vp9.webm', alt: commons + '8/8f/Life_in_the_Colony.ogv/Life_in_the_Colony.ogv.360p.mpeg4.mov' }, // emperor penguins and chick, Christopher Michel
-  peru: { vid: '29604765/12740964_960_540_30fps.mp4', vpos: '70% 50%' },                   // Machu Picchu from the air
-  bhutan: { vid: commons + '8/8a/Ethnic_Festival_in_Paro_%28Bhutan%29_2.webm/Ethnic_Festival_in_Paro_%28Bhutan%29_2.webm.480p.vp9.webm', alt: commons + '8/8a/Ethnic_Festival_in_Paro_%28Bhutan%29_2.webm/Ethnic_Festival_in_Paro_%28Bhutan%29_2.webm.360p.mpeg4.mov' }, // masked dancers at Paro, Viktor Pinchuk
-  'new-zealand': { vid: '19714337/19714337-hd_1080_1920_30fps.mp4' },                      // driving toward Aoraki/Mount Cook, Ravish Maqsood
-  thailand: { vid: '17444271/17444271-sd_540_720_30fps.mp4' },                             // elephant, Francesco Attilio Alice
-};
+// Every trip plays a clip in focus (src/data/clips.ts, credited on /credits/).
 const lead = ['yellowstone', 'galapagos', 'japan', 'south-africa', 'iceland', 'india', 'bali-sumba', 'antarctica', 'peru', 'bhutan', 'new-zealand', 'thailand'];
-const trips = lead.map(s => expeditions.find(e => e.slug === s)!).map(t => { const c = t.slug === 'yellowstone' ? photos.wolf : cover(t.slug); return { ...t, href: `/expeditions/${t.slug}/`, img: c.src, pos: c.pos ?? '50% 50%', short: t.slug === 'yellowstone' ? 'Yellowstone' : t.place, ...media[t.slug] }; });
+const trips = lead.map(s => expeditions.find(e => e.slug === s)!).map(t => { const c = t.slug === 'yellowstone' ? photos.wolf : cover(t.slug); return { ...t, href: `/expeditions/${t.slug}/`, img: c.src, pos: c.pos ?? '50% 50%', short: t.slug === 'yellowstone' ? 'Yellowstone' : t.place, ...tripClips[t.slug] }; });
 
 const why = [
   { n: '01', t: 'Every trip starts with a true story', p: 'Someone went first. We build the journey that puts you in their footsteps.', img: '/img/elephant.jpg', pos: '58% 40%' },
@@ -56,7 +42,7 @@ const steps = [
       <p class="hero-sub enter" style="--d:.35s">Twelve expeditions, planned and ready to request.</p>
       <div class="carousel enter" style="--d:.45s" aria-label="Expeditions">
         {trips.map((t, i) => (
-          <a class="c-card" href={t.href} data-i={i} aria-label={`${t.name}, ${t.place}, ${t.nights}`}><img src={cdn(t.img, 800)} alt="" style={`object-position:${t.pos}`}>{t.vid && <video muted loop playsinline preload="none" aria-hidden="true" data-src={t.vid.startsWith('http') ? t.vid : `https://videos.pexels.com/video-files/${t.vid}`} data-alt={t.alt} data-at={t.at ?? 0} style={`object-position:${t.vpos ?? '50% 50%'}`}></video>}<span>{t.short}<small>{t.nights}</small></span></a>
+          <a class="c-card" href={t.href} data-i={i} aria-label={`${t.name}, ${t.place}, ${t.nights}`}><img src={cdn(t.img, 800)} alt="" style={`object-position:${t.pos}`}>{t.vid && <video muted loop playsinline preload="none" aria-hidden="true" data-src={clipSrc(t.vid)} data-alt={t.alt} data-at={t.at ?? 0} style={`object-position:${t.vpos ?? '50% 50%'}`}></video>}<span>{t.short}<small>{t.nights}</small></span></a>
         ))}
       </div>
       <div class="hero-now enter" style="--d:.7s">
