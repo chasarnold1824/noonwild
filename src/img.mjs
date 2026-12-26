@@ -1,6 +1,8 @@
 // Route remote images through Netlify's Image CDN (resized, cached, served from our domain).
+// Some hotels refuse Netlify's fetcher; their files are small, so the browser loads them directly.
+const DIRECT = /^https:\/\/capellahotels\.com\//;
 export function cdn(src, w = 1600) {
-  if (!src || !/^https?:\/\//.test(src)) return src;
+  if (!src || !/^https?:\/\//.test(src) || DIRECT.test(src)) return src;
   return `/.netlify/images?url=${encodeURIComponent(src)}&w=${w}&q=80`;
 }
 // Rehype plugin: apply cdn() to <img> tags inside story Markdown.

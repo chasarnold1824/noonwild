@@ -1,0 +1,7 @@
+---
+import type { Photo } from '../data/photos';
+interface Props { list: Photo[]; }
+const seen = new Set<string>();
+const list = Astro.props.list.filter(p => !seen.has(p.credit) && seen.add(p.credit));
+---
+<p class="photo-credits">Photography: {list.map((p, i) => <Fragment>{i > 0 && ', '}<a href={p.source} rel="noopener" target="_blank">{p.credit}</a>{p.license && <Fragment> (<a href={p.license[1]} rel="noopener license" target="_blank">{p.license[0]}</a>, cropped)</Fragment>}</Fragment>)}.</p>
