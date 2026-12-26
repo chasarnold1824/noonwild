@@ -30,8 +30,8 @@ const [lat, lon] = j.coords.split(', ');
         </figure>
       ))}
       <div class="j-list reveal">
-        <h3>Keep an eye out for</h3>
-        <ul>{j.look.map(l => <li class="j-hand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 4.6C9 3.9 15 4.2 20.1 4c.3 5 .1 10.6.3 16-5.4.2-10.9 0-16.3.2C4 15 4.4 9.6 3.9 4.2" /></svg>{l}</li>)}</ul>
+        <h3>Field facts</h3>
+        <dl>{j.facts.map(([t, f]) => <div><dt class="j-hand">{t}</dt><dd>{f}</dd></div>)}</dl>
         {j.wild && <p class="j-tag">Wild animals keep their own schedule, so nothing is promised.</p>}
       </div>
     </div>
