@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import RowCard from '../components/RowCard.astro';
+import Atlas from '../components/Atlas.astro';
 import Montage from '../components/Montage.astro';
 import { allStories, unsplash, fmtDate, readingTime } from '../lib';
 import { cdn } from '../img.mjs';
@@ -63,6 +64,13 @@ const steps = [
 
   <!-- MONTAGE -->
   <Montage />
+
+  <!-- EXPEDITIONS -->
+  <section class="home-trips sec" data-theme="dark">
+    <h2 class="t-display sec-title words">Twelve routes into the wild.</h2>
+    <Atlas />
+    <div class="center"><a class="btn btn-solid" href="/expeditions/">See all expeditions</a></div>
+  </section>
 
   <!-- WHY: sticky stacked image cards -->
   <section class="stack" style={`--n:${why.length}`} data-theme="dark">
