@@ -14,7 +14,7 @@ const [lat, lon] = j.coords.split(', ');
   <div class="j-page">
     <header class="j-head">
       <p class="j-hand j-kick">Field journal</p>
-      <h2 class="t-display words">What you'll see.</h2>
+      <h2 class="words">What you'll see.</h2>
       <svg class="j-stamp" viewBox="0 0 200 200" aria-hidden="true">
         <defs><path id="j-arc" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1 -148 0" /></defs>
         <circle cx="100" cy="100" r="95" /><circle cx="100" cy="100" r="90" class="thin" /><circle cx="100" cy="100" r="58" class="thin" />
@@ -22,18 +22,17 @@ const [lat, lon] = j.coords.split(', ');
         <text x="100" y="94" class="co">{lat}</text><text x="100" y="118" class="co">{lon}</text>
       </svg>
     </header>
-    <div class="j-grid">
+    <div class="j-prints" tabindex="0" role="group" aria-label="Photos">
       {j.prints.map((p, i) => (
         <figure class={`j-print p${i + 1} reveal`} style={`--r:${tilt[i]}deg;--d:${i * .08}s`}>
-          <div class="j-photo"><img src={cdn(photos[p.img].src, i ? 1000 : 1600)} alt={photos[p.img].alt} loading="lazy" class={photos[p.img].trim ? 'trim' : undefined} style={`object-position:${photos[p.img].pos ?? '50% 50%'}`}><i></i><i></i><i></i><i></i></div>
+          <div class="j-photo"><img src={cdn(photos[p.img].src, 700)} alt={photos[p.img].alt} loading="lazy" class={photos[p.img].trim ? 'trim' : undefined} style={`object-position:${photos[p.img].pos ?? '50% 50%'}`}><i></i><i></i><i></i><i></i></div>
           <figcaption><span class="j-hand">{p.cap}</span><span class="j-tag">{p.tag}</span></figcaption>
         </figure>
       ))}
-      <div class="j-list reveal">
-        <h3>Field facts</h3>
-        <dl>{j.facts.map(([t, f]) => <div><dt class="j-hand">{t}</dt><dd>{f}</dd></div>)}</dl>
-        {j.wild && <p class="j-tag">Wild animals keep their own schedule, so nothing is promised.</p>}
-      </div>
+    </div>
+    <div class="j-list reveal">
+      <dl>{j.facts.map(([t, f]) => <div><dt class="j-hand">{t}</dt><dd>{f}</dd></div>)}</dl>
+      {j.wild && <p class="j-tag">Wild animals keep their own schedule, so nothing is promised.</p>}
     </div>
   </div>
 </section>

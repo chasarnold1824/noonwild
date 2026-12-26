@@ -54,8 +54,6 @@ const stat = (s: string) => /^\d/.test(s) ? s.replace(/^(\d+)/, '<b>$1</b>') : s
     </div>}
   </section>
 
-  <FieldJournal slug={slug} />
-
   <section class="route" id="route" data-theme="light" aria-label="Day by day route">
     <div class="route-stage">
       <div class="route-cam">
@@ -103,6 +101,8 @@ const stat = (s: string) => /^\d/.test(s) ? s.replace(/^(\d+)/, '<b>$1</b>') : s
       <div class="reveal" style="--d:.08s"><h3>Not included</h3><ul class="takeaways off">{t.exc.map(x => <li>{x}</li>)}</ul>{t.note && <p class="trip-note">{t.note}</p>}</div>
     </div>
   </section>
+
+  <FieldJournal slug={slug} />
 
   <section class="light-band sec" data-theme="light" style="padding-top:0">
     <h2 class="t-display sec-title words" style="max-width:none">Where next.</h2>
