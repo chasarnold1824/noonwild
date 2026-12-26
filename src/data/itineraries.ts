@@ -13,7 +13,7 @@ export const itineraries: Record<string, Itinerary> = {
   yellowstone: {
     title: 'Winter Wolves and Geysers', crumb: 'Yellowstone', hero: 'wolf', snow: true,
     seo: "Seven nights in Yellowstone's winter: wolves in the Lamar Valley, a snowcoach to Old Faithful, and the mountains at Big Sky.",
-    dek: 'Yellowstone in its quiet season: wolves in the Lamar Valley, a snowcoach to Old Faithful, and two nights in the mountains at Big Sky.',
+    dek: 'Stand in the Lamar Valley at first light and listen for wolves. Then ride a heated snowcoach down roads closed to cars, and watch Old Faithful go up into the frozen air.',
     stats: ['7 nights', '3 lodges', 'December to March'],
     h2: 'Yellowstone, in the snow.',
     lead: ["Most of the park's roads close to cars in winter. The crowds go, the animals come down to the valleys, and the geysers throw steam into air well below freezing.", 'You start in Paradise Valley, ride a heated snowcoach deep into the park, and finish in the mountains.'],
@@ -42,7 +42,7 @@ export const itineraries: Record<string, Itinerary> = {
   'south-africa': {
     title: 'First Time in Africa', crumb: 'South Africa', hero: 'south-africa',
     seo: 'Seven nights in South Africa with a Noon Wild host: Cape Town and the penguins, two nights in the Winelands, and three nights of safari at Sabi Sabi.',
-    dek: 'Cape Town and its penguins, two nights among the vines, then three nights of leopards and lions beside Kruger. A small group, with a Noon Wild host.',
+    dek: 'Leave before sunrise with a ranger and a tracker, following fresh prints toward leopards and lions. Before that, penguins on the beach near Cape Town and two nights among the vines. A Noon Wild host comes with you.',
     stats: ['7 nights', '3 hotels', 'September 2027'],
     h2: 'A city, a farm, and the bush.',
     lead: ['If you have never been to Africa, this is where to begin. A week gives you the mountain and the sea at Cape Town, long lunches in the Winelands, and three nights in a private reserve next to Kruger.', 'It is the one trip here with a set date. Up to 12 people travel together, and a Noon Wild host comes too.'],
@@ -72,7 +72,7 @@ export const itineraries: Record<string, Itinerary> = {
   antarctica: {
     title: 'Baby Penguins and Blue Tunnels', crumb: 'Antarctica', hero: 'antarctica', snow: true,
     seo: 'Eight days from Cape Town to the Antarctic ice by private jet: Echo Camp, blue ice tunnels, and the emperor penguin colony at Atka Bay.',
-    dek: 'A private jet from Cape Town to the ice, five days at Echo Camp, blue tunnels under the glacier, and a flight to see emperor chicks at Atka Bay.',
+    dek: 'Step off a private jet onto a runway of blue ice. When the weather opens, fly on to Atka Bay and stand on the sea ice near emperor penguins and their chicks. Then walk inside the glacier, and sleep in a heated pod.',
     stats: ['8 days', '2 stays', 'Late November'],
     h2: 'Five hours from Cape Town.',
     lead: ['Most people reach Antarctica by ship, along its northern edge. This way you fly to the interior: about five hours by private jet from Cape Town to the runway at Wolf\u2019s Fang.', 'Late November is when the emperor chicks are out on the sea ice at Atka Bay. The rest of the time is for blue ice, rock peaks and a very quiet camp.'],
@@ -98,7 +98,7 @@ export const itineraries: Record<string, Itinerary> = {
   'bali-sumba': {
     title: 'Bali and Sumba', crumb: 'Indonesia', hero: 'bali-sumba',
     seo: 'Seven nights in Indonesia: a tented camp in the forest near Ubud, horses and surf at NIHI Sumba, and a last night above Jimbaran Bay.',
-    dek: 'A tented camp in the forest above Ubud, three nights of horses and surf on Sumba, and one last sunset over Jimbaran Bay.',
+    dek: 'Ride a horse along the surf on Sumba as the sun comes up. Before that, sleep in a tent above the river near Ubud, and step under the spring water in the temple at Tirta Empul.',
     stats: ['7 nights', '3 hotels', 'April to October'],
     h2: 'Two islands, two worlds.',
     lead: ['Bali is temples, rice terraces and gamelan in the evening. Sumba, an hour away by air, is dry hills, tall thatched villages and a beach where horses run at sunrise.', 'On the way you cross the Wallace Line, the deep channel where the animals of Asia stop and those of Australasia begin.'],
@@ -127,7 +127,7 @@ export const itineraries: Record<string, Itinerary> = {
   bhutan: {
     title: 'The Art of Being', crumb: 'Bhutan', hero: 'bhutan',
     seo: 'Seven nights in Bhutan across three Six Senses lodges: Thimphu, Punakha and Paro, the Dochula Pass, and the hike to Tiger\u2019s Nest.',
-    dek: 'Three valleys and three lodges: the capital at Thimphu, rice terraces at Punakha, and the climb from Paro to Tiger\u2019s Nest.',
+    dek: 'Climb through the pines until Tiger\u2019s Nest appears across the gorge, holding on to its cliff. On the way there, share breakfast with novice monks and cross a long bridge strung with prayer flags.',
     stats: ['7 nights', '3 lodges', 'Spring and autumn'],
     h2: 'A slower country.',
     lead: ['Bhutan lets visitors in on its own terms, and it has kept its forests, its fortresses and its pace. You travel with one guide and one driver the whole way.', 'You sleep in three Six Senses lodges, each built for its own valley. The week builds to the walk up to Tiger\u2019s Nest.'],
@@ -155,7 +155,7 @@ export const itineraries: Record<string, Itinerary> = {
   galapagos: {
     title: 'Cloud Forest to the Galápagos', crumb: 'Ecuador', hero: 'galapagos',
     seo: 'Seven nights in Ecuador: old Quito, the cloud forest at Mashpi Lodge, and three nights among giant tortoises at Pikaia Lodge in the Galápagos.',
-    dek: 'Old Quito, hummingbirds in the cloud forest at Mashpi, then three nights on a Galápagos crater with giant tortoises for neighbors.',
+    dek: 'Snorkel in the Galápagos, where the sea lions may swim over to look at you. Walk among wild giant tortoises, ride an open gondola over the cloud forest, and stand still while hummingbirds pass your ears.',
     stats: ['7 nights', '3 hotels', 'December to May'],
     h2: 'Two wild Ecuadors.',
     lead: ['The cloud forest northwest of Quito is one of the richest corners of the Andes. The Galápagos are six hundred miles out to sea. This trip gives each its own days.', 'On the islands you sleep on land, not on a ship, and go out by yacht.'],
@@ -184,7 +184,7 @@ export const itineraries: Record<string, Itinerary> = {
   iceland: {
     title: 'The Remote North and South Coast', crumb: 'Iceland', hero: 'iceland', snow: true,
     seo: 'Seven nights in winter Iceland: Reykjavik, three nights at Deplar Farm in the far north, the south coast waterfalls, and the Blue Lagoon.',
-    dek: 'Three nights at Deplar Farm in the far north, with the northern lights overhead. Then waterfalls, black sand and a last night at the Blue Lagoon.',
+    dek: 'Float in a hot pool at Deplar Farm, with snow all around, and wait for the northern lights. By day, snowmobiles and Icelandic horses. Then waterfalls, black sand and a last night at the Blue Lagoon.',
     stats: ['7 nights', '4 hotels', 'October to March'],
     h2: 'Iceland in the dark months.',
     lead: ['Winter is when the crowds thin and the sky does its best work. You go where most visitors never do: the Troll Peninsula, in the far north, for three nights at a farmhouse turned lodge.', 'Then south, for the Golden Circle, two great waterfalls and black sand, ending in warm blue water.'],
@@ -214,7 +214,7 @@ export const itineraries: Record<string, Itinerary> = {
   india: {
     title: 'Tigers, Forts, Leopards and Lakes', crumb: 'India', hero: 'india',
     seo: 'Seven nights in India: Taj Lake Palace in Udaipur, leopards at SUJÁN JAWAI, Jodhpur below its fort, and tigers in Ranthambore.',
-    dek: 'A palace on a lake, leopards on granite hills, the blue city below its fort, and private jeeps into tiger country.',
+    dek: 'Sit in your own jeep at first light, engine off, and listen for the deer to call out that a tiger is near. Before that, leopards on granite hills, and a marble palace you can only reach by boat.',
     stats: ['7 nights', '4 hotels', 'October to April'],
     h2: 'Rajasthan, with big cats.',
     lead: ['Most first trips to India go from fort to fort. This one goes from palace to forest and back again, through Rajasthan, the desert state in the northwest.', 'You look for two big cats in two very different places: leopards that live beside herders at Jawai, and tigers in the forest of Ranthambore.'],
@@ -244,7 +244,7 @@ export const itineraries: Record<string, Itinerary> = {
   japan: {
     title: 'Tokyo, Hakone and Kyoto', crumb: 'Japan', hero: 'japan',
     seo: 'Seven nights in Japan: Aman Tokyo, a hot spring ryokan in Hakone, and three nights in a Kyoto forest garden, linked by bullet train.',
-    dek: 'Two nights high above Tokyo, two in a hot spring ryokan in the hills, and three in a forest garden in Kyoto.',
+    dek: 'Soak in a hot spring in the hills, then sit down to a dinner that arrives one small dish at a time. Take the bullet train to Kyoto, walk the tunnels of red gates at Fushimi Inari, and be in Gion when the lamps come on.',
     stats: ['7 nights', '3 hotels', 'Spring and autumn'],
     h2: 'City, mountain, temple.',
     lead: ['Three places, each quieter than the last. Tokyo at full speed, Hakone in a robe and slippers, and Kyoto early in the morning before anyone else is up.', 'Kaiseki dinners, hot springs, a private tea ceremony, and one very fast train.'],
@@ -273,7 +273,7 @@ export const itineraries: Record<string, Itinerary> = {
   'new-zealand': {
     title: 'South Island Alps to Lakes', crumb: 'New Zealand', hero: 'new-zealand',
     seo: 'Seven nights on New Zealand\u2019s South Island: Christchurch, Aoraki/Mount Cook, Milford Sound by air and boat, and four nights above Lake Wakatipu.',
-    dek: 'From a Victorian manor near Christchurch, past the highest peak in the country, to four nights above Lake Wakatipu.',
+    dek: 'Fly up to the Tasman Glacier and step out onto the snow. Then cross the Alps by air to Milford Sound, race a jet boat through the Shotover canyons, and sleep four nights above Lake Wakatipu.',
     stats: ['7 nights', '3 lodges', 'November to March'],
     h2: 'The long way to Queenstown.',
     lead: ['The South Island is best by road, slowly, with someone else at the wheel. You cross it in a week, from the plains to the Alps to the lakes.', 'Two days leave the road: a snow landing on the Tasman Glacier if you want it, and Milford Sound by air and by boat.'],
@@ -302,7 +302,7 @@ export const itineraries: Record<string, Itinerary> = {
   peru: {
     title: 'Machu Picchu and the Sacred Valley', crumb: 'Peru', hero: 'peru',
     seo: 'Seven nights in Peru: Lima and its kitchens, the Sacred Valley, a night beside Machu Picchu, the Hiram Bingham train, and Cusco.',
-    dek: 'Lima and its kitchens, two nights in the Sacred Valley, and a night at the gate of Machu Picchu, so you see it twice.',
+    dek: 'When the day visitors catch the last train down, you stay, in the only hotel beside Machu Picchu. The next day you go back in and see it again in different light. Before that, cook lunch with a Lima chef and slow down in the Sacred Valley.',
     stats: ['7 nights', '4 hotels', 'May to September'],
     h2: 'Machu Picchu, twice.',
     lead: ['Most people see Machu Picchu in a few hours, between two trains. You sleep beside it, and go in on two different days with a guide.', 'The order matters too. After Lima you drop into the Sacred Valley, which is lower than Cusco, and give your lungs time to catch up.'],
@@ -331,7 +331,7 @@ export const itineraries: Record<string, Itinerary> = {
   thailand: {
     title: 'Bangkok, the North and the Beach', crumb: 'Thailand', hero: 'thailand',
     seo: 'Seven nights in Thailand: The Siam on the river in Bangkok, elephants and temples in Chiang Mai, and three nights at Four Seasons Koh Samui.',
-    dek: 'The river in Bangkok, temples and elephants in Chiang Mai, and three nights above the bay on Koh Samui.',
+    dek: 'Walk beside an elephant near Chiang Mai, at her speed, with nobody riding. Then take a private boat out to forty-two islands and a hidden lagoon, and spend the last day doing nothing at all.',
     stats: ['7 nights', '3 hotels', 'November to March'],
     h2: 'Loud, then quiet, then blue.',
     lead: ['A first trip to Thailand in the right order. Start with Bangkok while you have the energy, go north for cooler air and forest, and finish by the sea.', 'The elephants are the kind of visit we are happy to book: you watch and walk with them, and nobody rides.'],

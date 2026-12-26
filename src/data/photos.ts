@@ -1,6 +1,7 @@
 // Photography for the expedition pages. None of these appear in the stories. `credit` shows on the page and links to `source`.
 // Hotel images belong to the properties: confirm permission with each one before publishing. `license` is required for CC images.
 import { tripPhotos } from './trip-photos';
+import { journalPhotos } from './journal';
 export type Photo = { src: string; alt: string; credit: string; source: string; license?: [string, string]; pos?: string };
 const nps = (id: string) => ({ src: `https://npgallery.nps.gov/GetAsset/${id}/original.jpg?`, source: `https://npgallery.nps.gov/AssetDetail/${id}` });
 const lodges = 'https://www.yellowstonenationalparklodges.com/lodgings/hotel/old-faithful-snow-lodge/';
@@ -8,6 +9,7 @@ const oo = 'https://galeriemagazine.com/hotel-of-the-week-oneonly-moonlight-basi
 const ooSrc = (n: string) => `https://cdn.galeriemagazine.com/wp-content/uploads/2026/01/OneOnly-Moonlight-Basin_${n}.jpg`;
 export const photos: Record<string, Photo> = {
   ...tripPhotos,
+  ...journalPhotos,
   // Yellowstone page
   wolf: { ...nps('e84039aa-599e-47f6-9f8f-ddd0b309ee59'), src: '/img/expeditions/wolf.jpg', alt: 'A black wolf walking through fresh snow below snow-loaded trees in Yellowstone.', credit: 'NPS / Jacob W. Frank' },
   lamar: { ...nps('a11ac77b-6b0d-4416-9861-3d3e49355c01'), src: '/img/expeditions/lamar.jpg', alt: 'Pink alpenglow on the peaks above the snow-covered Lamar Valley.', credit: 'NPS / Neal Herbert', pos: '30% 100%' },

@@ -22,9 +22,10 @@ const stories = await getCollection('stories', s => !s.data.draft);
           <option>East Africa</option><option>Yellowstone</option><option>Central America</option><option>The Arctic</option><option>Galápagos</option>
           {trips.map(t => <option value={`Expedition: ${t.name}`} data-trip={t.slug}>{t.name} expedition</option>)}
           {stories.map(s => <option value={s.data.title} data-id={s.id}>{s.data.title}</option>)}
-          <option>Somewhere else</option>
+          <option id="else">Somewhere else</option>
         </select>
       </label>
+      <label class="full" id="custom" hidden>Describe your dream trip in a line or two <input name="custom_trip" placeholder="e.g. Snow leopards in Ladakh, then somewhere warm"></label>
       <label>When <input name="dates" placeholder="Month or season, year"></label>
       <label>Travelers <input name="travelers" placeholder="e.g. 2 adults"></label>
       <label class="full">Budget per person
@@ -38,6 +39,12 @@ const stories = await getCollection('stories', s => !s.data.draft);
     const q = new URLSearchParams(location.search), id = q.get('story'), trip = q.get('trip');
     if (id) { const o = document.querySelector(`#interest option[data-id="${id}"]`); if (o) o.selected = true; }
     const t = trip && [...document.querySelectorAll('#interest option[data-trip]')].find(o => o.dataset.trip === trip);
+    if (trip === 'custom') {
+      document.getElementById('else').selected = true;
+      document.getElementById('custom').hidden = false;
+      document.getElementById('plan-h').textContent = 'Design your own expedition.';
+      document.getElementById('plan-p').textContent = 'Tell us the place, the animal or the story you have in mind. If all you have is a feeling, start there. An advisor will reply with ideas, the best season and a first itinerary, made for you.';
+    }
     if (t) {
       t.selected = true;
       document.getElementById('plan-h').textContent = 'Request this trip.';

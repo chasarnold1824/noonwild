@@ -12,7 +12,7 @@ const t = expeditions.find(e => (e.story === Astro.props.story || e.near === Ast
     <span class="ti-copy">
       <span class="ti-kick">{t.near ? 'Where to go next' : 'Travel this story'}</span>
       <span class="serif ti-name">{t.name}.</span>
-      <span class="ti-route">{t.route}. {t.nights}, {t.season}.</span>
+      <span class="ti-route">{t.hook} {t.nights}, {t.season}.</span>
       <span class="btn btn-dark">See the expedition</span>
     </span>
   </a>

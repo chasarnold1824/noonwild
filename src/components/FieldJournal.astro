@@ -1,0 +1,39 @@
+---
+// "Field journal": what you'll see on this trip, laid out like a page from an explorer's notebook.
+import '@fontsource/la-belle-aurore/latin-400.css';
+import { journals } from '../data/journal';
+import { photos } from '../data/photos';
+import { cdn } from '../img.mjs';
+interface Props { slug: string; }
+const { slug } = Astro.props;
+const j = journals[slug];
+const tilt = [-.9, 1.1, -.7, .9];
+const [lat, lon] = j.coords.split(', ');
+---
+<section class="journal" data-theme="light" aria-label="Field journal">
+  <div class="j-page">
+    <header class="j-head">
+      <p class="j-hand j-kick">Field journal</p>
+      <h2 class="t-display words">What you'll see.</h2>
+      <svg class="j-stamp" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="j-arc" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1 -148 0" /></defs>
+        <circle cx="100" cy="100" r="95" /><circle cx="100" cy="100" r="90" class="thin" /><circle cx="100" cy="100" r="58" class="thin" />
+        <text class="arc"><textPath href="#j-arc" textLength="456">{`NOON WILD · ${j.place.toUpperCase()} · `}</textPath></text>
+        <text x="100" y="94" class="co">{lat}</text><text x="100" y="118" class="co">{lon}</text>
+      </svg>
+    </header>
+    <div class="j-grid">
+      {j.prints.map((p, i) => (
+        <figure class={`j-print p${i + 1} reveal`} style={`--r:${tilt[i]}deg;--d:${i * .08}s`}>
+          <div class="j-photo"><img src={cdn(photos[p.img].src, i ? 1000 : 1600)} alt={photos[p.img].alt} loading="lazy" style={`object-position:${photos[p.img].pos ?? '50% 50%'}`}><i></i><i></i><i></i><i></i></div>
+          <figcaption><span class="j-hand">{p.cap}</span><span class="j-tag">{p.tag}</span></figcaption>
+        </figure>
+      ))}
+      <div class="j-list reveal">
+        <h3>Keep an eye out for</h3>
+        <ul>{j.look.map(l => <li class="j-hand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 4.6C9 3.9 15 4.2 20.1 4c.3 5 .1 10.6.3 16-5.4.2-10.9 0-16.3.2C4 15 4.4 9.6 3.9 4.2" /></svg>{l}</li>)}</ul>
+        {j.wild && <p class="j-tag">Wild animals keep their own schedule, so nothing is promised.</p>}
+      </div>
+    </div>
+  </div>
+</section>

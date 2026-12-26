@@ -4,6 +4,7 @@ import Atlas from '../../components/Atlas.astro';
 import TripCard from '../../components/TripCard.astro';
 import { expeditions } from '../../data/expeditions';
 import { cover, photos } from '../../data/photos';
+import CustomTrip from '../../components/CustomTrip.astro';
 import PhotoCredits from '../../components/PhotoCredits.astro';
 ---
 <Base title="Expeditions" description="Twelve planned Noon Wild expeditions, from Yellowstone in winter to the Antarctic ice. See each route day by day." image="/img/maps/world.jpg">
@@ -17,6 +18,7 @@ import PhotoCredits from '../../components/PhotoCredits.astro';
   <div class="container" data-theme="dark" style="padding-block:40px 96px"><Atlas /></div>
   <section class="light-band sec" data-theme="light" style="padding-top:112px">
     <div class="trip-grid">{expeditions.map((t, i) => <TripCard trip={t} d={`${(i % 3) * .08}s`} />)}</div>
+    <CustomTrip />
     <PhotoCredits list={[photos.wolf, ...expeditions.slice(1).map(t => cover(t.slug))]} />
   </section>
 </Base>

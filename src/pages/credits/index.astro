@@ -5,12 +5,13 @@ import { allStories, storyUrl } from '../../lib';
 import { expeditions } from '../../data/expeditions';
 import { itineraries } from '../../data/itineraries';
 import { cover, photos, type Photo } from '../../data/photos';
+import { journals } from '../../data/journal';
 import { tripClips, montageClips, pexelsPage } from '../../data/clips';
 
 const stories = await allStories();
 const trips = expeditions.filter(t => t.page).map(t => {
   const it = itineraries[t.slug];
-  const keys = [it.hero, it.story?.img, ...it.days.map(d => d.img), ...it.stays.map(s => s.img), it.ctaImg].filter(Boolean) as string[];
+  const keys = [it.hero, it.story?.img, ...it.days.map(d => d.img), ...it.stays.map(s => s.img), it.ctaImg, ...journals[t.slug].prints.map(p => p.img)].filter(Boolean) as string[];
   const list = [cover(t.slug), ...keys.map(k => photos[k])].filter((p, i, a): p is Photo => !!p && a.findIndex(q => q?.src === p.src) === i);
   return { ...t, list };
 });

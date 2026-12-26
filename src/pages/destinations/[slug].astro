@@ -52,7 +52,7 @@ const trips = expeditions.filter(t => t.page && t.regions.includes(dest.slug));
     {trips.length === 1 && trips.map(t => (
       <div class="dest-trips reveal"><a class="dest-trip" href={`/expeditions/${t.slug}/`}>
         <span class="ti-pic"><img src={cdn(cover(t.slug).src, 1600)} alt={cover(t.slug).alt} style={`object-position:${cover(t.slug).pos ?? '50% 50%'}`}><span class="trip-mini" aria-hidden="true"><img src={`/img/maps/card-${t.slug}.jpg`} alt=""></span><span class="ph-credit">{cover(t.slug).credit}</span></span>
-        <span><span class="ti-kick">Signature expedition</span><span class="serif t-display">{t.name}.</span><span class="ti-route">{t.route}. {t.nights}, {t.season}.</span><span class="btn btn-dark">See the route</span></span>
+        <span><span class="ti-kick">Signature expedition</span><span class="serif t-display">{t.name}.</span><span class="ti-route">{t.hook} {t.nights}, {t.season}.</span><span class="btn btn-dark">See the route</span></span>
       </a></div>
     ))}
     {own.length === 0 && <p class="dest-empty reveal">Our first {dest.name} story is on its way. In the meantime, an advisor can plan the trip with you, or browse the other destinations below.</p>}

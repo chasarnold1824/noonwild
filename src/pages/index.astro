@@ -46,7 +46,7 @@ const steps = [
         ))}
       </div>
       <div class="hero-now enter" style="--d:.7s">
-        {trips.map((t, i) => <a href={t.href} class:list={{ on: i === 0 }} tabindex={i === 0 ? undefined : -1}><b>{t.name}</b><i>{t.route}</i></a>)}
+        {trips.map((t, i) => <a href={t.href} class:list={{ on: i === 0 }} tabindex={i === 0 ? undefined : -1}><b>{t.name}</b><i>{t.hook}</i></a>)}
       </div>
       <div class="hero-actions">
         <a class="btn btn-solid enter" style="--d:.9s" href="/expeditions/">See all expeditions</a>

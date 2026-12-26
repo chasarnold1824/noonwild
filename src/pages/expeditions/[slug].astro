@@ -2,6 +2,8 @@
 // One page per expedition. Copy lives in data/itineraries.ts, the route and camera moves in data/routes/<slug>.json.
 import Base from '../../layouts/Base.astro';
 import TripCard from '../../components/TripCard.astro';
+import FieldJournal from '../../components/FieldJournal.astro';
+import { journals } from '../../data/journal';
 import PhotoCredits from '../../components/PhotoCredits.astro';
 import { expeditions } from '../../data/expeditions';
 import { itineraries } from '../../data/itineraries';
@@ -15,7 +17,7 @@ const t = itineraries[slug], r = routes[`../../data/routes/${slug}.json`];
 const more = [1, 2, 3].map(i => expeditions[(at + i) % n]);
 const pic = (k: string): Photo => { if (!ph[k]) throw new Error(`No photo "${k}" (${slug})`); return ph[k]; };
 const pos = (k: string) => `object-position:${pic(k).pos ?? '50% 50%'}`;
-const used = [t.hero, t.story?.img, ...t.days.map(d => d.img), ...t.stays.map(s => s.img), t.ctaImg].filter(Boolean) as string[];
+const used = [t.hero, t.story?.img, ...t.days.map(d => d.img), ...t.stays.map(s => s.img), t.ctaImg, ...journals[slug].prints.map(p => p.img)].filter(Boolean) as string[];
 if (t.days.length !== r.days.length) throw new Error(`${slug}: ${t.days.length} days of copy, ${r.days.length} on the map`);
 const legs = Object.entries(r.legs) as [string, { m: string; d: string }][];
 const plan = `/plan/?trip=${slug}`, map = slug === 'yellowstone' ? 'ys-base' : `base-${slug}`;
@@ -49,6 +51,8 @@ const stat = (s: string) => /^\d/.test(s) ? s.replace(/^(\d+)/, '<b>$1</b>') : s
       </a>
     </div>}
   </section>
+
+  <FieldJournal slug={slug} />
 
   <section class="route" id="route" data-theme="light" aria-label="Day by day route">
     <div class="route-stage">
@@ -102,6 +106,7 @@ const stat = (s: string) => /^\d/.test(s) ? s.replace(/^(\d+)/, '<b>$1</b>') : s
     <h2 class="t-display sec-title words" style="max-width:none">Where next.</h2>
     <div class="trip-grid">{more.map((m, i) => <TripCard trip={m} d={`${i * .08}s`} />)}</div>
     <div class="center"><a class="btn btn-soft" href="/expeditions/">See all expeditions</a></div>
+    <p class="ct-line">Dreaming of somewhere else? <a href="/plan/?trip=custom">Tell us, and we will design it around you.</a></p>
     <PhotoCredits list={[...used.map(pic), ...more.map(m => cover(m.slug))]} />
   </section>
 

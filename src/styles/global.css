@@ -516,3 +516,37 @@ a.pin:hover i { transform: scale(1.25); }
 .credits h3 { color: var(--ink); font-size: 14.5px; font-weight: 500; margin: 20px 0 2px; }
 .credits li { list-style: none; } .credits ul { margin: 0; padding: 0; }
 .credits a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+
+/* Field journal: cream paper, fountain-pen captions, brass photo corners, an ink stamp */
+.j-hand { font-family: "La Belle Aurore", "Segoe Script", cursive; color: #22384D; letter-spacing: 0; }
+.journal { background: var(--cream); padding: 24px clamp(12px, 3vw, 40px) 120px; }
+.j-page { position: relative; max-width: 1320px; margin-inline: auto; padding: clamp(36px, 6vw, 88px) clamp(20px, 6vw, 92px) clamp(48px, 6vw, 96px); color: var(--ink); border-radius: 4px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .6' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .31 0 0 0 0 .16 0 0 0 .22 -.06'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 40%, #F4E9D0 55%, #E6D5B0 100%);
+  box-shadow: 0 1px 0 #fff inset, 0 0 0 1px rgba(110,80,35,.18), 0 30px 60px -30px rgba(60,40,10,.45), 6px 8px 0 -2px #E9DBBC, 7px 9px 0 -2px rgba(110,80,35,.25); }
+.j-page::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(165,125,55,.45); border-radius: 2px; pointer-events: none; }
+.j-head { position: relative; padding-right: 150px; } .j-kick { font-size: 30px; line-height: 1.2; color: #8A3B26; margin-bottom: 6px; }
+.j-stamp { position: absolute; right: 0; top: -14px; width: 148px; transform: rotate(-11deg); opacity: .78; mix-blend-mode: multiply; }
+.j-stamp circle { fill: none; stroke: #8A3B26; stroke-width: 2.5; } .j-stamp .thin { stroke-width: 1; }
+.j-stamp text { fill: #8A3B26; font: 600 15px/1 var(--font-sans); letter-spacing: .06em; } .j-stamp .co { font: 500 19px/1 "Fraunces Variable", serif; text-anchor: middle; letter-spacing: 0; }
+.j-grid { display: grid; gap: 44px 40px; margin-top: 52px; }
+.j-print { margin: 0; transform: rotate(var(--r)); } .j-print.reveal.is-visible { transform: rotate(var(--r)); }
+.j-photo { position: relative; padding: 10px; background: #FCF8EE; box-shadow: 0 0 0 1px rgba(90,65,25,.14), 0 14px 26px -12px rgba(60,40,10,.5); }
+.j-photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; } .p1 .j-photo img { aspect-ratio: 16/10; }
+.j-photo i { position: absolute; width: 34px; height: 34px; background: linear-gradient(135deg, #E3C685, #B08A3E 48%, #8C6A28); clip-path: polygon(0 0, 100% 0, 0 100%); left: -3px; top: -3px; }
+.j-photo i:nth-of-type(2) { left: auto; right: -3px; clip-path: polygon(0 0, 100% 0, 100% 100%); } .j-photo i:nth-of-type(3) { top: auto; bottom: -3px; clip-path: polygon(0 0, 100% 100%, 0 100%); } .j-photo i:nth-of-type(4) { left: auto; top: auto; right: -3px; bottom: -3px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.j-print figcaption { display: grid; gap: 2px; padding: 16px 6px 0; } .j-print .j-hand { font-size: 26px; line-height: 1.28; text-wrap: balance; } .p1 .j-hand { font-size: 32px; }
+.j-tag { font-size: 13.5px; line-height: 20px; color: #6C5A3A; }
+.j-list h3 { font: 400 24px/1.2 "Fraunces Variable", serif; padding-bottom: 12px; border-bottom: 1px solid rgba(110,80,35,.35); }
+.j-list ul { margin: 0; padding: 0; list-style: none; } .j-list li { display: grid; grid-template-columns: 20px 1fr; gap: 14px; align-items: start; padding: 11px 0 9px; font-size: 26px; line-height: 1.25; border-bottom: 1px solid rgba(110,80,35,.2); }
+.j-list li svg { width: 20px; margin-top: 5px; fill: none; stroke: #22384D; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } .j-list .j-tag { margin-top: 14px; }
+@media (min-width: 900px) { .j-grid { grid-template-columns: repeat(12, 1fr); gap: 60px 48px; } .p1 { grid-column: 1 / 8; } .j-list { grid-column: 8 / 13; grid-row: 1; align-self: center; } .p2 { grid-column: 1 / 5; } .p3 { grid-column: 5 / 9; margin-top: 34px; } .p4 { grid-column: 9 / 13; margin-top: 8px; } .j-stamp { width: 172px; } }
+@media (max-width: 600px) { .j-head { padding-right: 104px; } .j-stamp { width: 108px; top: -18px; right: -6px; } .j-kick { font-size: 26px; } }
+/* The one moment that sells the trip */
+.trip-hook { color: var(--ink); font-size: 17px; line-height: 25px; } .dest-trips .trip-hook { color: var(--on-dark); }
+.hero-now i { max-width: 46ch; text-align: center; text-wrap: balance; line-height: 1.45; }
+/* Design your own */
+.custom-trip { display: grid; gap: 40px; align-items: center; max-width: var(--max); margin: 110px auto 0; padding: clamp(32px, 5vw, 72px); border-radius: 4px; color: var(--ink); background: radial-gradient(120% 90% at 50% 40%, #F4E9D0 55%, #E8D8B6 100%); box-shadow: 0 0 0 1px rgba(110,80,35,.2), 0 26px 50px -30px rgba(60,40,10,.45), 6px 8px 0 -2px #E9DBBC, 7px 9px 0 -2px rgba(110,80,35,.25); }
+.custom-trip .ct-p { margin: 18px 0 28px; max-width: 42ch; font-size: 18px; line-height: 28px; color: var(--ink-2); }
+.ct-lines p { display: flex; align-items: baseline; gap: 14px; min-height: 62px; padding-top: 18px; font-size: 27px; line-height: 1.3; border-bottom: 1px solid rgba(110,80,35,.35); } .ct-lines b { font: 500 13.5px/1 var(--font-sans); color: #6C5A3A; flex: none; }
+.ct-line { text-align: center; margin-top: 26px; color: var(--ink-2); } .ct-line a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 900px) { .custom-trip { grid-template-columns: 7fr 5fr; gap: 80px; } }
