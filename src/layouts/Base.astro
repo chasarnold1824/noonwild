@@ -42,6 +42,7 @@ const ogImage = new URL(image, Astro.site).toString();
         <img class="logo-dark" src="/img/logo-dark.png" alt="">
       </a>
       <nav class="header-nav enter-logo" aria-label="Main">
+        <a class="btn btn-text nav-key" href="/expeditions/">Expeditions</a>
         <a class="btn btn-text" href="/stories/">Stories</a>
         <a class="btn btn-text" href="/destinations/">Destinations</a>
         <a class="btn btn-solid" href="/plan/">Get started</a>
@@ -62,10 +63,9 @@ const ogImage = new URL(image, Astro.site).toString();
         </div>
       </div>
       <div><h4>Connect.</h4><ul><li><a href="/plan/">Plan your trip</a></li><li><a href="mailto:hello@noonwild.com">Contact us</a></li><li><a href="https://noontravel.com" rel="noopener">Noon Travel</a></li></ul></div>
-      <div><h4>Resources.</h4><ul><li><a href="/stories/">Stories</a></li><li><a href="/destinations/">Destinations</a></li><li><a href="/#how">How it works</a></li></ul></div>
+      <div><h4>Resources.</h4><ul><li><a href="/expeditions/">Expeditions</a></li><li><a href="/stories/">Stories</a></li><li><a href="/destinations/">Destinations</a></li><li><a href="/#how">How it works</a></li></ul></div>
     </div>
-    <p class="fine">© {new Date().getFullYear()} Noon Wild. An affiliate of Noon Travel. All rights reserved.</p>
-    <p class="fine">Video courtesy of Pexels, and of Gregory “Slobirdr” Smith (Pantanal jaguar, <a href="https://commons.wikimedia.org/wiki/File:Pantanal_Jaguar_(Panthera_onca).webm" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">CC BY-SA 2.0</a>).</p>
+    <p class="fine">© {new Date().getFullYear()} Noon Wild. An affiliate of Noon Travel. All rights reserved. <a href="/credits/">Photo and video credits</a></p>
   </footer>
 
   <script>
