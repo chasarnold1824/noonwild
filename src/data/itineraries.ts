@@ -354,6 +354,6 @@ export const itineraries: Record<string, Itinerary> = {
     ],
     inc: ['Seven nights in the hotels above', 'Daily breakfast and most meals', 'Flights from Bangkok to Chiang Mai to Koh Samui', 'Private guides', 'The canal boat, the elephant visit and the Ang Thong boat', 'Private transfers'],
     exc: ['International flights', insurance, 'Tips', 'Single supplement'],
-    cta: 'End the trip in the water.', ctaImg: 'samuisand',
+    cta: 'End the trip in the water.', ctaImg: 'angthong',
   },
 };
