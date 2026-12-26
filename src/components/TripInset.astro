@@ -3,14 +3,22 @@
 import { expeditions } from '../data/expeditions';
 import { cover } from '../data/photos';
 import { cdn } from '../img.mjs';
-interface Props { story: string; }
-const t = expeditions.find(e => (e.story === Astro.props.story || e.near === Astro.props.story) && e.page);
+interface Props { story: string; trip?: string; }
+const { story, trip } = Astro.props;
+// Stories written before the `trip` field existed.
+const older: Record<string, string> = {
+  'machu-picchu-hotels-agustin-lizarraga': 'peru', 'table-mountain-cape-town-lady-anne-barnard': 'south-africa',
+  'kruger-national-park-train-on-the-bridge-stevenson-hamilton': 'south-africa', 'bhutan-glory-butterfly-ludlow-sherriff': 'bhutan', 'milford-track-donald-sutherland': 'new-zealand',
+};
+const own = trip ?? older[story];
+const t = expeditions.find(e => e.page && e.slug === own) ?? expeditions.find(e => e.page && (e.story === story || e.near === story));
+if (trip && t?.slug !== trip) throw new Error(`Story "${story}" names an expedition that does not exist: "${trip}"`);
 ---
 {t && (
   <a class="trip-inset" href={`/expeditions/${t.slug}/`}>
     <span class="ti-pic"><img src={cdn(cover(t.slug).src, 1200)} alt={cover(t.slug).alt} loading="lazy" style={`object-position:${cover(t.slug).pos ?? '50% 50%'}`}><span class="trip-mini" aria-hidden="true"><img src={`/img/maps/card-${t.slug}.jpg`} alt="" loading="lazy"></span><span class="ph-credit">{cover(t.slug).credit}</span></span>
     <span class="ti-copy">
-      <span class="ti-kick">{t.near ? 'Where to go next' : 'Travel this story'}</span>
+      <span class="ti-kick">{t.near === story ? 'Where to go next' : 'Travel this story'}</span>
       <span class="serif ti-name">{t.name}.</span>
       <span class="ti-route">{t.hook} {t.nights}, {t.season}.</span>
       <span class="btn btn-dark">See the expedition</span>
