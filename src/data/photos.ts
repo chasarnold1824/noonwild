@@ -2,7 +2,7 @@
 // Hotel images belong to the properties: confirm permission with each one before publishing. `license` is required for CC images.
 import { tripPhotos } from './trip-photos';
 import { journalPhotos } from './journal';
-export type Photo = { src: string; alt: string; credit: string; source: string; license?: [string, string]; pos?: string };
+export type Photo = { src: string; alt: string; credit: string; source: string; license?: [string, string]; pos?: string; trim?: boolean };
 const nps = (id: string) => ({ src: `https://npgallery.nps.gov/GetAsset/${id}/original.jpg?`, source: `https://npgallery.nps.gov/AssetDetail/${id}` });
 const lodges = 'https://www.yellowstonenationalparklodges.com/lodgings/hotel/old-faithful-snow-lodge/';
 const oo = 'https://galeriemagazine.com/hotel-of-the-week-oneonly-moonlight-basin-montana/';

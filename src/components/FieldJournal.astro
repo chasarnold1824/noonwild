@@ -25,7 +25,7 @@ const [lat, lon] = j.coords.split(', ');
     <div class="j-grid">
       {j.prints.map((p, i) => (
         <figure class={`j-print p${i + 1} reveal`} style={`--r:${tilt[i]}deg;--d:${i * .08}s`}>
-          <div class="j-photo"><img src={cdn(photos[p.img].src, i ? 1000 : 1600)} alt={photos[p.img].alt} loading="lazy" style={`object-position:${photos[p.img].pos ?? '50% 50%'}`}><i></i><i></i><i></i><i></i></div>
+          <div class="j-photo"><img src={cdn(photos[p.img].src, i ? 1000 : 1600)} alt={photos[p.img].alt} loading="lazy" class={photos[p.img].trim ? 'trim' : undefined} style={`object-position:${photos[p.img].pos ?? '50% 50%'}`}><i></i><i></i><i></i><i></i></div>
           <figcaption><span class="j-hand">{p.cap}</span><span class="j-tag">{p.tag}</span></figcaption>
         </figure>
       ))}

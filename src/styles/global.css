@@ -532,6 +532,8 @@ a.pin:hover i { transform: scale(1.25); }
 .j-print { margin: 0; transform: rotate(var(--r)); } .j-print.reveal.is-visible { transform: rotate(var(--r)); }
 .j-photo { position: relative; padding: 10px; background: #FCF8EE; box-shadow: 0 0 0 1px rgba(90,65,25,.14), 0 14px 26px -12px rgba(60,40,10,.5); }
 .j-photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; } .p1 .j-photo img { aspect-ratio: 16/10; }
+/* hides a credit strip printed along the bottom of the original photo */
+.j-photo img.trim { transform: scale(1.05); transform-origin: 50% 0; clip-path: inset(0 2.4% 4.8% 2.4%); }
 .j-photo i { position: absolute; width: 34px; height: 34px; background: linear-gradient(135deg, #E3C685, #B08A3E 48%, #8C6A28); clip-path: polygon(0 0, 100% 0, 0 100%); left: -3px; top: -3px; }
 .j-photo i:nth-of-type(2) { left: auto; right: -3px; clip-path: polygon(0 0, 100% 0, 100% 100%); } .j-photo i:nth-of-type(3) { top: auto; bottom: -3px; clip-path: polygon(0 0, 100% 100%, 0 100%); } .j-photo i:nth-of-type(4) { left: auto; top: auto; right: -3px; bottom: -3px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .j-print figcaption { display: grid; gap: 2px; padding: 16px 6px 0; } .j-print .j-hand { font-size: 26px; line-height: 1.28; text-wrap: balance; } .p1 .j-hand { font-size: 32px; }
