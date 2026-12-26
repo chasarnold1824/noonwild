@@ -21,11 +21,13 @@ const used = [t.hero, t.story?.img, ...t.days.map(d => d.img), ...t.stays.map(s 
 if (t.days.length !== r.days.length) throw new Error(`${slug}: ${t.days.length} days of copy, ${r.days.length} on the map`);
 const legs = Object.entries(r.legs) as [string, { m: string; d: string }][];
 const plan = `/plan/?trip=${slug}`, map = slug === 'yellowstone' ? 'ys-base' : `base-${slug}`;
+// Phones show the cover in the top half of the screen, so each one gets its own horizontal focus.
+const phone: Record<string, number> = { yellowstone: 81, 'new-zealand': 18, peru: 65, iceland: 100, 'south-africa': 62, india: 38, bhutan: 70, japan: 50, galapagos: 34, thailand: 76, 'bali-sumba': 76, antarctica: 55 };
 const stat = (s: string) => /^\d/.test(s) ? s.replace(/^(\d+)/, '<b>$1</b>') : s;
 ---
 <Base title={t.title} description={t.seo} image={pic(t.hero).src}>
   <header class="story-hero trip-hero" data-theme="dark">
-    <div class="px"><img src={cdn(pic(t.hero).src, 2400)} alt={pic(t.hero).alt} class:list={{ 'wolf-pos': slug === 'yellowstone' }} style={slug === 'yellowstone' ? undefined : pos(t.hero)}></div>
+    <div class="px"><img src={cdn(pic(t.hero).src, 2400)} alt={pic(t.hero).alt} style={`--pos:${slug === 'yellowstone' ? '78% 32%' : pic(t.hero).pos ?? '50% 50%'};--phone:${phone[slug] ?? 50}%`}></div>
     <div class="scrim"></div>
     <div class="container in">
       <p class="crumb enter" style="--d:.08s"><a href="/">Home</a> / <a href="/expeditions/">Expeditions</a> / {t.crumb}</p>
