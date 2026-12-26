@@ -1,27 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { expeditions } from '../../data/expeditions';
+const trips = expeditions.filter(t => t.page);
 const stories = await getCollection('stories', s => !s.data.draft);
+// Names used to fill in the "where" box when someone arrives from a trip or a story.
+const names = { trips: Object.fromEntries(trips.map(t => [t.slug, t.name])), stories: Object.fromEntries(stories.map(s => [s.id, s.data.title])) };
 ---
-<Base title="Plan your trip" description="Tell a Noon Wild advisor where you are drawn. We reply with ideas, seasons and a first itinerary." light>
+<Base title="Design your own expedition" description="Tell a Noon Wild advisor where you are drawn. We reply with ideas, seasons and a first itinerary." light>
   <section class="plan" data-theme="light">
     <div>
-      <h1 class="t-display words">Tell us about your next expedition.</h1>
-      <p class="lead reveal" style="--d:.3s">An advisor will reply with ideas, the best seasons and a first itinerary, built around the places and stories that pull you. There is no cost to plan.</p>
+      <h1 class="t-display words" id="plan-h">Design your own expedition.</h1>
+      <p class="lead reveal" id="plan-p" style="--d:.3s">Tell us the place, the animal or the story you have in mind. If all you have is a feeling, start there. An advisor will reply with ideas, the best season and a first itinerary, made for you. There is no cost to plan.</p>
     </div>
     <form class="form reveal" style="--d:.2s" name="plan" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company">
       <input type="hidden" name="form-name" value="plan">
       <p class="hp"><label>Leave this empty <input name="company"></label></p>
       <label>Name <input name="name" autocomplete="name" required></label>
       <label>Email <input type="email" name="email" autocomplete="email" required></label>
-      <label class="full">Where are you drawn?
-        <select name="interest" id="interest">
-          <option value="">Choose a place or story</option>
-          <option>East Africa</option><option>Yellowstone</option><option>Central America</option><option>The Arctic</option><option>Galápagos</option>
-          {stories.map(s => <option value={s.data.title} data-id={s.id}>{s.data.title}</option>)}
-          <option>Somewhere else</option>
-        </select>
-      </label>
+      <label class="full">Where do you want to go? <input name="interest" id="interest" placeholder="e.g. Snow leopards in Ladakh, then somewhere warm"></label>
       <label>When <input name="dates" placeholder="Month or season, year"></label>
       <label>Travelers <input name="travelers" placeholder="e.g. 2 adults"></label>
       <label class="full">Budget per person
@@ -31,8 +28,14 @@ const stories = await getCollection('stories', s => !s.data.draft);
       <button class="btn btn-dark" type="submit">Send to an advisor</button>
     </form>
   </section>
-  <script is:inline>
-    const id = new URLSearchParams(location.search).get('story');
-    if (id) { const o = document.querySelector(`#interest option[data-id="${id}"]`); if (o) o.selected = true; }
+  <script is:inline define:vars={{ names }}>
+    const q = new URLSearchParams(location.search), box = document.getElementById('interest');
+    const story = names.stories[q.get('story')], trip = names.trips[q.get('trip')];
+    if (story) box.value = story;
+    if (trip) {
+      box.value = trip;
+      document.getElementById('plan-h').textContent = 'Request this trip.';
+      document.getElementById('plan-p').textContent = trip + ' is planned and ready. Tell us your dates and who is coming, and an advisor will confirm availability and the details.';
+    }
   </script>
 </Base>
