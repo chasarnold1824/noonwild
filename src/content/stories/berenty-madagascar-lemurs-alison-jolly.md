@@ -112,7 +112,6 @@ What lives in it is out of all proportion. Ring-tailed lemurs, in troops of anyt
 
 Go early. On cold mornings the ring-tails sit on their haunches facing the sun, arms on their knees, bellies out, looking for all the world like a row of people on a beach. Later you may catch the males in a stink fight, rubbing scent from their wrists onto their tails and waving them at each other, sometimes for most of an hour. The females, you will notice, do not bother.
 
-<figure><img src="https://assets.waybird.com/lodge_images/images/000/119/290/original/bungalows-on-berenty.jpeg" alt="Bungalows at Berenty Lodge among the trees of Berenty Reserve in southern Madagascar." loading="lazy"><figcaption>The bungalows at Berenty Lodge, inside the reserve. Image courtesy of <a href="https://www.timbuktutravel.com/hotel/berenty-lodge" rel="noopener">Berenty Lodge via Timbuktu Travel</a>.</figcaption></figure>
 
 ## When should you go?
 
