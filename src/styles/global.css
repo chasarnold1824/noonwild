@@ -396,7 +396,6 @@ a.trip-card:hover .trip-map img { transform: scale(1.05); }
 .trip-place { color: var(--gold-ink); font-size: 14px; }
 .trip-route { color: var(--ink-2); font-size: 15px; line-height: 22px; }
 .trip-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 14px; }
-.trip-meta span:last-child:nth-child(3) { margin-left: auto; font-weight: 500; }
 
 .atlas { position: relative; padding: 10px; background: #F7F0DF; border-radius: 4px; box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); }
 .atlas-pins { position: absolute; inset: 18px; } .atlas-world { overflow: hidden; border: 2px solid #2b2a26; outline: 1px solid #b08a40; outline-offset: 4px; margin: 6px; }

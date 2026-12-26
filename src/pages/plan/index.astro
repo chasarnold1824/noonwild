@@ -41,7 +41,7 @@ const stories = await getCollection('stories', s => !s.data.draft);
     if (t) {
       t.selected = true;
       document.getElementById('plan-h').textContent = 'Request this trip.';
-      document.getElementById('plan-p').textContent = t.value.replace('Expedition: ', '') + ' is planned and ready. Tell us your dates and who is coming, and an advisor will confirm availability and price.';
+      document.getElementById('plan-p').textContent = t.value.replace('Expedition: ', '') + ' is planned and ready. Tell us your dates and who is coming, and an advisor will confirm availability and the details.';
     }
   </script>
 </Base>
