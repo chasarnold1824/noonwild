@@ -108,7 +108,7 @@ const stat = (s: string) => /^\d/.test(s) ? s.replace(/^(\d+)/, '<b>$1</b>') : s
     <h2 class="t-display sec-title words" style="max-width:none">Where next.</h2>
     <div class="trip-grid">{more.map((m, i) => <TripCard trip={m} d={`${i * .08}s`} />)}</div>
     <div class="center"><a class="btn btn-soft" href="/expeditions/">See all expeditions</a></div>
-    <p class="ct-line">Dreaming of somewhere else? <a href="/plan/?trip=custom">Tell us, and we will design it around you.</a></p>
+    <p class="ct-line">Dreaming of somewhere else? <a href="/plan/">Tell us, and we will design it around you.</a></p>
     <PhotoCredits list={[...used.map(pic), ...more.map(m => cover(m.slug))]} />
   </section>
 
