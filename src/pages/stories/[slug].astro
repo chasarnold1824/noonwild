@@ -63,7 +63,7 @@ const url = new URL(`/stories/${story.id}/`, Astro.site).toString();
                 {d.faq.map(f => <div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>)}
               </section>
             )}
-            <TripInset story={story.id} />
+            <TripInset story={story.id} trip={story.data.trip} />
             <p class="closer">Tell a Noon Wild advisor which story pulled you in, and we will build the trip around it. <a href={`/plan/?story=${story.id}`}>Start the conversation.</a></p>
           </div>
 

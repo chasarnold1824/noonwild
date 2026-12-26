@@ -14,6 +14,7 @@ title: How to plan a trip to Yellowstone like Hemingway
 dek: One or two sentences for cards, search results and social previews.
 category: Destination guide        # or: Explorer stories | Expert advice
 region: Yellowstone
+trip: yellowstone                  # the expedition this story links to (slug in src/data/expeditions.ts)
 date: 2026-11-09
 image: /img/yellowstone-bison.jpg  # file goes in public/img/
 imageAlt: Plain description of what is in the picture.

@@ -9,6 +9,7 @@ const stories = defineCollection({
     dek: z.string(),                       // one-sentence summary for cards and SEO
     category: z.enum(['Destination guide', 'Explorer stories', 'Expert advice', 'Hotels']),
     region: z.string(),                    // e.g. "Yellowstone", "Rwanda"
+    trip: z.string().optional(), // slug of the expedition this story links to, from data/expeditions.ts
     date: z.coerce.date(),
     image: z.string(),                     // path under /public, e.g. /img/gorilla.jpg
     imageAlt: z.string(),
