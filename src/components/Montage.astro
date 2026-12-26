@@ -1,34 +1,8 @@
 ---
 // Full-bleed travel montage: short cuts from free-license Pexels footage
 // (pexels.com/license), streamed from Pexels' CDN and crossfaded in the browser.
-const V = 'https://videos.pexels.com/video-files/';
-const clips = [
-  { src: '38750356/16464950_1280_720_60fps.mp4', at: 2 },
-  { src: '39730323/16941596_1280_720_30fps.mp4', at: 2 },
-  { src: '13402251/13402251-hd_1280_720_25fps.mp4', at: 2 },
-  { src: '29171868/12597608_1280_720_30fps.mp4', at: 1 },
-  { src: '5699039/5699039-hd_1280_720_25fps.mp4', at: 2 },
-  { src: '35646306/15106051_1280_720_30fps.mp4', at: 2 },
-  { src: '11236995/11236995-hd_1280_720_30fps.mp4', at: 2 },
-  { src: '36867544/15619023_1280_720_30fps.mp4', at: 1 },
-  { src: '18680289/18680289-hd_1280_720_25fps.mp4', at: 3 },
-  { src: '28549037/12417116_1280_720_25fps.mp4', at: 2 },
-  { src: '39664522/16908283_1280_720_60fps.mp4', at: 2 },
-  { src: '6299773/6299773-hd_1280_720_30fps.mp4', at: 1 },
-  { src: '8849306/8849306-hd_1280_720_24fps.mp4', at: 2 },
-  { src: '39157033/16662850_1280_720_25fps.mp4', at: 1 },
-  { src: '16106215/16106215-hd_1280_720_60fps.mp4', at: 2 },
-  { src: '29632693/12750545_1280_720_25fps.mp4', at: 2 },
-  { src: '14556448/14556448-hd_1280_720_30fps.mp4', at: 1 },
-  { src: '4022224/4022224-hd_1280_720_50fps.mp4', at: 2 },
-  { src: '17075145/17075145-hd_1280_720_30fps.mp4', at: 2 },
-  { src: '11971111/11971111-hd_1280_720_30fps.mp4', at: 2 },
-  { src: '17983734/17983734-hd_1280_720_30fps.mp4', at: 6 },
-  { src: '39514343/16833996_1280_720_30fps.mp4', at: 2 },
-  { src: '31280471/13358079_1280_720_25fps.mp4', at: 1 },
-  { src: '35728732/15142595_1280_720_60fps.mp4', at: 3 },
-  { src: '39576516/16868146_1280_720_30fps.mp4', at: 1 },
-].map(c => ({ ...c, src: V + c.src }));
+import { clipSrc, montageClips } from '../data/clips';
+const clips = montageClips.map(c => ({ ...c, src: clipSrc(c.src) }));
 ---
 <section class="montage" data-theme="dark" aria-label="Noon Wild travel montage">
   <div class="montage-stage" aria-hidden="true">
