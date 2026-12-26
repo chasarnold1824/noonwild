@@ -16,8 +16,8 @@ const list = stories.filter(s => s !== featured).slice(0, 4);
 const commons = 'https://upload.wikimedia.org/wikipedia/commons/transcoded/';
 const media: Record<string, { vid: string; vpos?: string; at?: number; alt?: string }> = {
   yellowstone: { vid: '3735933/3735933-sd_960_540_24fps.mp4', vpos: '66% 50%' },
-  galapagos: { vid: '39773158/16960711_540_960_30fps.mp4' },                               // sea lions on a Galapagos beach, Brett Bennett
-  japan: { vid: '41511423/17802308_960_540_60fps.mp4' },                                    // autumn canal in Kyoto (Pexels)
+  galapagos: { vid: commons + 'b/be/Marine_iguana_in_the_Galapagos.webm/Marine_iguana_in_the_Galapagos.webm.1080p.vp9.webm', alt: commons + 'b/be/Marine_iguana_in_the_Galapagos.webm/Marine_iguana_in_the_Galapagos.webm.360p.mpeg4.mov', at: 5 }, // swimming beside a marine iguana, Nobsch
+  japan: { vid: '20666881/20666881-hd_720_1280_60fps.mp4' },                               // through the gates at Fushimi Inari, Kyoto (Pexels)
   'south-africa': { vid: '18197398/18197398-sd_960_540_30fps.mp4', vpos: '40% 50%' },      // elephant herd at the water
   iceland: { vid: '34492362/14614694_960_540_30fps.mp4' },
   india: { vid: '30214834/12953737_960_540_60fps.mp4', vpos: '66% 50%' },                  // Bengal tiger on a forest road, Bharath Kumar Venkatesh
@@ -174,6 +174,8 @@ const steps = [
         // Only the card in focus plays; its neighbours load quietly so they are ready when they rotate in.
         if (Math.abs(o) <= 1 && !v.src) {
           if (v.dataset.alt && !v.canPlayType('video/webm; codecs="vp9"')) v.dataset.src = v.dataset.alt;
+          // Phones get the lighter 480p copy of the large Commons clips.
+          if (innerWidth < 700) v.dataset.src = v.dataset.src!.replace('.1080p.vp9.', '.480p.vp9.');
           v.preload = 'auto'; v.src = v.dataset.src!;
           const at = Number(v.dataset.at || 0);
           if (at) v.addEventListener('loadedmetadata', () => { v.currentTime = at; }, { once: true });
