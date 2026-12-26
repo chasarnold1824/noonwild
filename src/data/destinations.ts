@@ -5,7 +5,7 @@ import { unsplash } from '../lib';
 // `regions` are the story `region` values (countries, parks) that belong on the page.
 // `img` is optional: without one, the page uses its newest story's hero.
 export const destinations: (Omit<Destination, 'img' | 'pos'> & { img?: string; pos?: string })[] = [
-  { slug: 'east-africa', name: 'East Africa', regions: ['East Africa', 'Kenya', 'Tanzania', 'Rwanda', 'Uganda'], img: '/img/lions-greeting.jpg', pos: '62% 50%',
+  { slug: 'east-africa', name: 'East Africa', regions: ['East Africa', 'Kenya', 'Tanzania', 'Rwanda', 'Uganda', 'Seychelles'], img: '/img/lions-greeting.jpg', pos: '62% 50%',
     blurb: "Mountain gorillas in Rwanda and Uganda, the Nile at Murchison Falls, and classic safari country in Kenya and Tanzania." },
   { slug: 'southern-africa', name: 'Southern Africa', regions: ['Southern Africa', 'Botswana', 'Namibia', 'Zambia', 'Zimbabwe', 'South Africa', 'Madagascar'], img: unsplash('photo-1759252973843-957dc1b5e0e5', 1600), pos: '50% 55%', // mokoros in the Okavango Delta, Ed Wingate / Unsplash
     blurb: 'The Okavango Delta, the dunes of the Namib, walking safaris in Zambia, and some of the most exclusive camps in Africa.' },
