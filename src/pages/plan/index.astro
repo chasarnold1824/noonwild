@@ -4,6 +4,8 @@ import { getCollection } from 'astro:content';
 import { expeditions } from '../../data/expeditions';
 const trips = expeditions.filter(t => t.page);
 const stories = await getCollection('stories', s => !s.data.draft);
+// Names used to fill in the "where" box when someone arrives from a trip or a story.
+const names = { trips: Object.fromEntries(trips.map(t => [t.slug, t.name])), stories: Object.fromEntries(stories.map(s => [s.id, s.data.title])) };
 ---
 <Base title="Design your own expedition" description="Tell a Noon Wild advisor where you are drawn. We reply with ideas, seasons and a first itinerary." light>
   <section class="plan" data-theme="light">
@@ -16,16 +18,7 @@ const stories = await getCollection('stories', s => !s.data.draft);
       <p class="hp"><label>Leave this empty <input name="company"></label></p>
       <label>Name <input name="name" autocomplete="name" required></label>
       <label>Email <input type="email" name="email" autocomplete="email" required></label>
-      <label class="full">Where are you drawn?
-        <select name="interest" id="interest">
-          <option value="">Choose a place or story</option>
-          <option>East Africa</option><option>Yellowstone</option><option>Central America</option><option>The Arctic</option><option>Galápagos</option>
-          {trips.map(t => <option value={`Expedition: ${t.name}`} data-trip={t.slug}>{t.name} expedition</option>)}
-          {stories.map(s => <option value={s.data.title} data-id={s.id}>{s.data.title}</option>)}
-          <option>Somewhere else</option>
-        </select>
-      </label>
-      <label class="full" id="custom">Describe your dream trip in a line or two <input name="custom_trip" placeholder="e.g. Snow leopards in Ladakh, then somewhere warm"></label>
+      <label class="full">Where do you want to go? <input name="interest" id="interest" placeholder="e.g. Snow leopards in Ladakh, then somewhere warm"></label>
       <label>When <input name="dates" placeholder="Month or season, year"></label>
       <label>Travelers <input name="travelers" placeholder="e.g. 2 adults"></label>
       <label class="full">Budget per person
@@ -35,15 +28,14 @@ const stories = await getCollection('stories', s => !s.data.draft);
       <button class="btn btn-dark" type="submit">Send to an advisor</button>
     </form>
   </section>
-  <script is:inline>
-    const q = new URLSearchParams(location.search), id = q.get('story'), trip = q.get('trip');
-    if (id) { const o = document.querySelector(`#interest option[data-id="${id}"]`); if (o) o.selected = true; }
-    const t = trip && [...document.querySelectorAll('#interest option[data-trip]')].find(o => o.dataset.trip === trip);
-    if (t) {
-      t.selected = true;
-      document.getElementById('custom').hidden = true;
+  <script is:inline define:vars={{ names }}>
+    const q = new URLSearchParams(location.search), box = document.getElementById('interest');
+    const story = names.stories[q.get('story')], trip = names.trips[q.get('trip')];
+    if (story) box.value = story;
+    if (trip) {
+      box.value = trip;
       document.getElementById('plan-h').textContent = 'Request this trip.';
-      document.getElementById('plan-p').textContent = t.value.replace('Expedition: ', '') + ' is planned and ready. Tell us your dates and who is coming, and an advisor will confirm availability and the details.';
+      document.getElementById('plan-p').textContent = trip + ' is planned and ready. Tell us your dates and who is coming, and an advisor will confirm availability and the details.';
     }
   </script>
 </Base>
