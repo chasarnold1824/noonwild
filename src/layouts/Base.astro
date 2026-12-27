@@ -23,6 +23,17 @@ const ogImage = new URL(image, Astro.site).toString();
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
+  <script is:inline>
+    // A photo's first load can fail while the image service fetches it from the hotel. Try again, then use the original file.
+    addEventListener('error', e => {
+      const i = e.target;
+      if (!(i instanceof HTMLImageElement) || !i.src.includes('/.netlify/images?')) return;
+      const n = +(i.dataset.retry || 0) + 1, u = new URL(i.src);
+      i.dataset.retry = n;
+      if (n < 3) setTimeout(() => { u.searchParams.set('q', 80 - n); i.src = u.href; }, n * 1200);
+      else { i.referrerPolicy = 'no-referrer'; i.src = u.searchParams.get('url'); }
+    }, true);
+  </script>
   <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
   <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
   <link rel="icon" href="/img/favicon-192.png?v=4" type="image/png" sizes="192x192">
