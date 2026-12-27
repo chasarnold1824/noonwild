@@ -5,7 +5,6 @@ export type Stay = { n: string; t: string; w: string; p: string; img: string };
 export type Itinerary = {
   title: string; crumb: string; dek: string; hero: string; stats: string[]; seo: string;
   h2: string; lead: string[]; facts: [string, string][];
-  story?: { id: string; img: string; kick: string; name: string; p: string };
   kick: string; days: Day[]; stays: Stay[]; inc: string[]; exc: string[]; note?: string; cta: string; ctaImg: string; snow?: boolean;
 };
 const insurance = 'Travel insurance (required)';
@@ -18,7 +17,6 @@ export const itineraries: Record<string, Itinerary> = {
     h2: 'Yellowstone, in the snow.',
     lead: ["Most of the park's roads close to cars in winter. The crowds go, the animals come down to the valleys, and the geysers throw steam into air well below freezing.", 'You start in Paradise Valley, ride a heated snowcoach deep into the park, and finish in the mountains.'],
     facts: [['Length', '7 nights, 3 lodges'], ['Season', 'Mid-December to early March'], ['Best for wolves', 'January and February'], ['Travel style', 'Private, on your dates'], ['Fly into', 'Bozeman, Montana']],
-    story: { id: 'yellowstone-like-hemingway', img: 'lamarbison', kick: 'The story behind it', name: 'Yellowstone Like Hemingway.', p: "In the 1930s he kept coming back to a ranch just past the park's northeast gate. On Day 2 you watch for wolves in the same corner." },
     kick: 'Seven nights, day by day',
     days: [
       { n: 'Day 1', t: 'Arrive in Montana.', p: 'Fly into Bozeman and drive about an hour to Sage Lodge, on the Yellowstone River in Paradise Valley.', stay: 'Sage Lodge', img: 'sagelobby' },
@@ -47,7 +45,6 @@ export const itineraries: Record<string, Itinerary> = {
     h2: 'A city, a farm, and the bush.',
     lead: ['If you have never been to Africa, this is where to begin. A week gives you the mountain and the sea at Cape Town, long lunches in the Winelands, and three nights in a private reserve next to Kruger.', 'It is the one trip here with a set date. Up to 12 people travel together, and a Basin host comes too.'],
     facts: [['Length', '7 nights, 3 hotels'], ['Dates', 'September 6 to 13, 2027, to be confirmed'], ['Group', 'Up to 12, with a Basin host'], ['Fly into', 'Cape Town'], ['Fly home from', 'Johannesburg']],
-    story: { id: 'luxury-safari-camp', img: 'zebras', kick: 'Read before you go', name: 'What to Expect at a Luxury Safari Camp.', p: 'In 1924 Martin and Osa Johnson made a home of a camp in northern Kenya. Here is where that idea went, and what a night in the bush is really like.' },
     kick: 'Seven nights, day by day',
     days: [
       { n: 'Day 1', t: 'Arrive in Cape Town.', p: 'Settle in at Cape Grace, on its own quay at the V&A Waterfront, with Table Mountain behind the masts.', stay: 'Cape Grace', img: 'capegrace' },
@@ -77,7 +74,6 @@ export const itineraries: Record<string, Itinerary> = {
     h2: 'Five hours from Cape Town.',
     lead: ['Most people reach Antarctica by ship, along its northern edge. This way you fly to the interior: about five hours by private jet from Cape Town to the runway at Wolf\u2019s Fang.', 'Late November is when the emperor chicks are out on the sea ice at Atka Bay. The rest of the time is for blue ice, rock peaks and a very quiet camp.'],
     facts: [['Length', '8 days'], ['Departures', 'November 19 and 25, 2027'], ['Travel style', 'Small groups'], ['Fly into', 'Cape Town'], ['Weather', 'Decides everything. Extra days are built in']],
-    story: { id: 'antarctica-expedition-ship-belgica', img: 'nunatak', kick: 'The story behind it', name: 'Antarctica in the Wake of the Belgica.', p: 'In 1898 a small Belgian ship was frozen into the pack for a year. Her crew were the first to spend a winter this far south.' },
     kick: 'Eight days on the ice and off it',
     days: [
       { n: 'Day 1', t: 'Cape Town first.', p: 'Check in to the Mount Nelson, in its gardens under Table Mountain. Welcome dinner with the group.', stay: 'Mount Nelson', meals: 'Dinner', img: 'nelson' },
@@ -103,7 +99,6 @@ export const itineraries: Record<string, Itinerary> = {
     h2: 'Two islands, two worlds.',
     lead: ['Bali is temples, rice terraces and gamelan in the evening. Sumba, an hour away by air, is dry hills, tall thatched villages and a beach where horses run at sunrise.', 'On the way you cross the Wallace Line, the deep channel where the animals of Asia stop and those of Australasia begin.'],
     facts: [['Length', '7 nights, 3 hotels'], ['Season', 'April to October'], ['Travel style', 'Private, on your dates'], ['Between islands', 'About an hour by air'], ['Fly into', 'Denpasar, Bali']],
-    story: { id: 'sarawak-borneo-ali-wallace', img: 'capellavalley', kick: 'Read before you go', name: 'The Sarawak Cook Who Found Wallace\u2019s Bird.', p: 'Alfred Russel Wallace gave his name to the line you fly over on Day 4. This is the story of Ali, the young man from Borneo who traveled with him.' },
     kick: 'Seven nights, day by day',
     days: [
       { n: 'Day 1', t: 'Into the forest.', p: 'Drive up from the airport to Capella Ubud, a camp of tents on stilts above the Wos River.', stay: 'Capella Ubud', meals: 'Dinner', img: 'capella' },
@@ -160,7 +155,6 @@ export const itineraries: Record<string, Itinerary> = {
     h2: 'Two wild Ecuadors.',
     lead: ['The cloud forest northwest of Quito is one of the richest corners of the Andes. The Galápagos are six hundred miles out to sea. This trip gives each its own days.', 'On the islands you sleep on land, not on a ship, and go out by yacht.'],
     facts: [['Length', '7 nights, 3 hotels'], ['Season', 'December to May, the warm months'], ['Travel style', 'Private, on your dates'], ['Elevation', 'Quito is about 9,350 ft'], ['Fly into', 'Quito']],
-    story: { id: 'floreana-galapagos-mystery', img: 'sealion', kick: 'The story behind it', name: 'Floreana, the Galápagos Island With a Mystery.', p: 'In 1934 a self-styled empress and her lover walked out of their camp on Floreana and were never seen again.' },
     kick: 'Seven nights, day by day',
     days: [
       { n: 'Day 1', t: 'Arrive in Quito.', p: 'Straight to Casa Gangotena, a mansion on Plaza San Francisco in the heart of the old town.', stay: 'Casa Gangotena', meals: 'Dinner', img: 'gangotena' },
@@ -189,7 +183,6 @@ export const itineraries: Record<string, Itinerary> = {
     h2: 'Iceland in the dark months.',
     lead: ['Winter is when the crowds thin and the sky does its best work. You go where most visitors never do: the Troll Peninsula, in the far north, for three nights at a farmhouse turned lodge.', 'Then south, for the Golden Circle, two great waterfalls and black sand, ending in warm blue water.'],
     facts: [['Length', '7 nights, 4 hotels'], ['Season', 'October to March'], ['Travel style', 'Private, on your dates'], ['Daylight', '4 to 5 hours in December'], ['Northern lights', 'Often, never guaranteed'], ['Fly into', 'Keflavík']],
-    story: { id: 'iceland-hekla-ida-pfeiffer', img: 'gullfoss', kick: 'The story behind it', name: 'Hekla, and the Viennese Mother Who Climbed It.', p: 'In 1845 Ida Pfeiffer sailed alone to Iceland at 47 and climbed the volcano Europe called the Gateway to Hell.' },
     kick: 'Seven nights, day by day',
     days: [
       { n: 'Day 1', t: 'Arrive in Reykjavik.', p: 'Check in to The Reykjavik EDITION on the old harbor, next to the glass front of Harpa.', stay: 'The Reykjavik EDITION', meals: 'Dinner', img: 'edition' },
@@ -219,7 +212,6 @@ export const itineraries: Record<string, Itinerary> = {
     h2: 'Rajasthan, with big cats.',
     lead: ['Most first trips to India go from fort to fort. This one goes from palace to forest and back again, through Rajasthan, the desert state in the northwest.', 'You look for two big cats in two very different places: leopards that live beside herders at Jawai, and tigers in the forest of Ranthambore.'],
     facts: [['Length', '7 nights, 4 hotels'], ['Season', 'October to April'], ['Travel style', 'Private, on your dates'], ['Tiger drives', 'Three, in a private jeep'], ['Fly into', 'Udaipur'], ['Fly home from', 'Jaipur, by way of Delhi or Mumbai']],
-    story: { id: 'kanha-tiger-safari-george-schaller', img: 'tiger', kick: 'Read before you go', name: 'Kanha, Where the Wild Tiger Was First Studied.', p: 'In 1963 George Schaller moved his family into a forest bungalow and spent more than a year watching tigers. What he learned still shapes every tiger drive.' },
     kick: 'Seven nights, day by day',
     days: [
       { n: 'Day 1', t: 'By boat to the palace.', p: 'Land in Udaipur and cross Lake Pichola by boat to Taj Lake Palace, white marble in the middle of the water.', stay: 'Taj Lake Palace', img: 'lakepalace' },
@@ -249,7 +241,6 @@ export const itineraries: Record<string, Itinerary> = {
     h2: 'City, mountain, temple.',
     lead: ['Three places, each quieter than the last. Tokyo at full speed, Hakone in a robe and slippers, and Kyoto early in the morning before anyone else is up.', 'Kaiseki dinners, hot springs, a private tea ceremony, and one very fast train.'],
     facts: [['Length', '7 nights, 3 hotels'], ['Season', 'April to May, October to November'], ['Travel style', 'Private, on your dates'], ['By bullet train', 'Odawara to Kyoto, about 2 hours'], ['Fly into', 'Tokyo'], ['Fly home from', 'Osaka Kansai or Tokyo']],
-    story: { id: 'kumano-kodo-japan-minakata-kumagusu', img: 'ashi', kick: 'Read before you go', name: 'Kumano Kodo, and the Naturalist Who Saved It.', p: 'South of Kyoto, an old pilgrim trail still runs under giant cedars because one stubborn scientist fought for it. It makes a fine add-on to this trip.' },
     kick: 'Seven nights, day by day',
     days: [
       { n: 'Day 1', t: 'Arrive in Tokyo.', p: 'Up to Aman Tokyo, at the top of a tower beside the Imperial Palace gardens.', stay: 'Aman Tokyo', meals: 'Dinner', img: 'amanlobby' },
@@ -278,7 +269,6 @@ export const itineraries: Record<string, Itinerary> = {
     h2: 'The long way to Queenstown.',
     lead: ['The South Island is best by road, slowly, with someone else at the wheel. You cross it in a week, from the plains to the Alps to the lakes.', 'Two days leave the road: a snow landing on the Tasman Glacier if you want it, and Milford Sound by air and by boat.'],
     facts: [['Length', '7 nights, 3 lodges'], ['Season', 'November to March'], ['Travel style', 'Private, on your dates'], ['Hooker Valley walk', 'About 3 hours return'], ['Fly into', 'Christchurch'], ['Fly home from', 'Queenstown']],
-    story: { id: 'aoraki-mount-cook-freda-du-faur', img: 'hooker', kick: 'The story behind it', name: 'Mount Cook, Climbed in a Skirt in 1910.', p: 'Freda du Faur was the first woman to stand on top of Aoraki/Mount Cook. On Day 3 you walk the valley below it.' },
     kick: 'Seven nights, day by day',
     days: [
       { n: 'Day 1', t: 'Arrive in Christchurch.', p: 'A short drive to Otahuna Lodge, a Victorian manor in its own gardens. Dinner comes from the kitchen garden.', stay: 'Otahuna Lodge', meals: 'Dinner', img: 'otahuna' },

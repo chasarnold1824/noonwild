@@ -1,0 +1,16 @@
+---
+// "Read before you go": a small row of the stories set on this trip, newest first. Shows nothing if there are none.
+import { getCollection } from 'astro:content';
+import { tripOf } from '../data/story-trips';
+import { cdn } from '../img.mjs';
+interface Props { slug: string; }
+const list = (await getCollection('stories', s => !s.data.draft)).filter(s => tripOf(s.id, s.data.trip) === Astro.props.slug)
+  .sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+---
+{list.length > 0 && <aside class="trip-stories" aria-label="Stories from this trip">
+  <p class="ts-head serif">Read before you go.</p>
+  <div class="ts-row">{list.map(s => <a href={`/stories/${s.id}/`}>
+    <img src={cdn(s.data.image, 300)} alt="" loading="lazy" style={`object-position:${s.data.imagePosition}`}>
+    <span><b>{s.data.title}</b><small>{s.data.region}</small></span>
+  </a>)}</div>
+</aside>}
