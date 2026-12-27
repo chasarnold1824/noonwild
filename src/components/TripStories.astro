@@ -1,5 +1,5 @@
 ---
-// "Read before you go": a small row of the stories set on this trip, newest first. Shows nothing if there are none.
+// "Read before you go": the stories set on this trip, newest first. Shows nothing if there are none.
 import { getCollection } from 'astro:content';
 import { tripOf } from '../data/story-trips';
 import { cdn } from '../img.mjs';
@@ -7,10 +7,10 @@ interface Props { slug: string; }
 const list = (await getCollection('stories', s => !s.data.draft)).filter(s => tripOf(s.id, s.data.trip) === Astro.props.slug)
   .sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 ---
-{list.length > 0 && <aside class="trip-stories" aria-label="Stories from this trip">
-  <p class="ts-head serif">Read before you go.</p>
-  <div class="ts-row">{list.map(s => <a href={`/stories/${s.id}/`}>
-    <img src={cdn(s.data.image, 300)} alt="" loading="lazy" style={`object-position:${s.data.imagePosition}`}>
-    <span><b>{s.data.title}</b><small>{s.data.region}</small></span>
+{list.length > 0 && <section class="trip-stories" data-theme="light" aria-label="Stories from this trip">
+  <h2 class="ts-head words">Read before you go.</h2>
+  <div class:list={['ts-row', { one: list.length === 1 }]}>{list.map((s, i) => <a class="reveal" style={`--d:${i * .08}s`} href={`/stories/${s.id}/`}>
+    <img src={cdn(s.data.image, list.length === 1 ? 1200 : 800)} alt={s.data.imageAlt} loading="lazy" style={`object-position:${s.data.imagePosition}`}>
+    <span class="ts-copy"><span class="ti-kick">{s.data.category}</span><b class="serif">{s.data.title}</b><span class="ts-dek">{s.data.dek}</span><span class="ts-go">Read the story</span></span>
   </a>)}</div>
-</aside>}
+</section>}
