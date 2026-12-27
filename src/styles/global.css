@@ -7,7 +7,7 @@
   --font-sans: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
   --serif-settings: "SOFT" 0, "WONK" 1;
 
-  /* Noon Wild colour system: forest green, brass, field-paper cream (from the logo) */
+  /* Basin Expeditions colour system: forest green, brass, field-paper cream (from the logo) */
   --ink: #1C2C22;
   --ink-2: #5B6359;
   --dark: #1E3126;      /* forest, the logo ground */
@@ -66,15 +66,15 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 400; font-vari
 
 /* ---------- Header ---------- */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--on-dark); transition: background-color .35s, box-shadow .35s, color .35s, backdrop-filter .35s; }
-.site-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: calc(var(--max) + var(--gutter) * 2); margin-inline: auto; padding: 20px var(--gutter); transition: padding .35s; }
-.logo { position: relative; display: block; height: 18px; transition: height .35s; }
+.site-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: calc(var(--max) + var(--gutter) * 2); margin-inline: auto; padding: 14px var(--gutter); transition: padding .35s; }
+.logo { position: relative; display: block; height: 32px; flex: none; transition: height .35s; }
 .logo img { height: 100%; width: auto; transition: opacity .35s; }
 .logo .logo-dark { position: absolute; left: 0; top: 0; opacity: 0; }
 .header-nav { display: flex; align-items: center; gap: 4px; }
 .header-nav .btn-text { padding-inline: 10px; font-size: 15px; }
-.is-compact .site-header-inner { padding-block: 12px; }
+.is-compact .site-header-inner { padding-block: 10px; }
 @media (max-width: 767px) { .header-nav .btn-text:not(.nav-key) { display: none; } .site-header .btn { font-size: 13px; padding: 8px 14px 9px; border-radius: 22px; } }
-@media (min-width: 768px) { .site-header-inner { padding-block: 24px; } .logo { height: 21.6px; } .is-compact .site-header-inner { padding-block: 14px; } .is-compact .logo { height: 20px; } }
+@media (min-width: 768px) { .site-header-inner { padding-block: 18px; } .logo { height: 42px; } .is-compact .site-header-inner { padding-block: 12px; } .is-compact .logo { height: 36px; } }
 .site-header.is-compact.over-dark { background: rgba(24,41,31,.55); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
 .site-header.over-light { color: var(--ink); }
 .site-header.over-light.is-compact { background: rgba(243,235,220,.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 1px 0 rgba(28,44,34,.08); }
@@ -202,7 +202,8 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 400; font-vari
 .site-footer { background: var(--dark); color: var(--on-dark); padding: 72px var(--gutter) 32px; }
 .foot { max-width: var(--max); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 40px 96px; }
 @media (max-width: 767px) { .foot { grid-template-columns: 1fr 1fr; } .foot > :first-child { grid-column: 1 / -1; } }
-.foot-logo { height: 120px; width: auto; }
+.foot-logo { height: 140px; width: auto; }
+.foot .foot-basin { display: flex; flex-wrap: wrap; gap: 4px 14px; } .foot-basin b { color: #D9B76E; font-weight: 600; } .foot-basin a:hover { color: var(--on-dark); }
 .foot p { margin-top: 16px; color: var(--on-dark-2); max-width: 36ch; font-size: 15px; }
 .socials { display: flex; gap: 8px; margin-top: 20px; }
 .socials a { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(243,235,219,.1); }

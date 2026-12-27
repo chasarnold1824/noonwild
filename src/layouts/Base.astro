@@ -11,7 +11,7 @@ const {
   image = '/img/lion-dusk.jpg',
   light = false,
 } = Astro.props;
-const fullTitle = title ? `${title} | Noon Wild` : 'Noon Wild | Go where the explorers went.';
+const fullTitle = title ? `${title} | Basin Expeditions` : 'Basin Expeditions | Go where the explorers went.';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site).toString();
 ---
@@ -37,9 +37,9 @@ const ogImage = new URL(image, Astro.site).toString();
 <body class:list={['noise', { light }]}>
   <header class:list={['site-header', light ? 'over-light' : 'over-dark']} id="site-header">
     <div class="site-header-inner">
-      <a class="logo enter-logo" href="/" aria-label="Noon Wild home">
-        <img class="logo-light" src="/img/logo-light.png" alt="Noon Wild">
-        <img class="logo-dark" src="/img/logo-dark.png" alt="">
+      <a class="logo enter-logo" href="/" aria-label="Basin Expeditions home">
+        <img class="logo-light" src="/img/basin-light.svg" alt="Basin Expeditions">
+        <img class="logo-dark" src="/img/basin-dark.svg" alt="">
       </a>
       <nav class="header-nav enter-logo" aria-label="Main">
         <a class="btn btn-text nav-key" href="/expeditions/">Expeditions</a>
@@ -55,8 +55,9 @@ const ogImage = new URL(image, Astro.site).toString();
   <footer class="site-footer" data-theme="dark">
     <div class="foot">
       <div>
-        <img class="foot-logo" src="/img/logo-stacked-light.png" alt="Noon Wild">
+        <img class="foot-logo" src="/img/basin-stacked-light.svg" alt="Basin Expeditions">
         <p>Luxury journeys to the world's wildest places, and the true stories behind them. An affiliate of Noon Travel.</p>
+        <p class="foot-basin"><a href="/expeditions/bhutan/"><b>B</b>hutan</a> <a href="/expeditions/antarctica/"><b>A</b>ntarctica</a> <a href="/expeditions/south-africa/"><b>S</b>outh Africa</a> <a href="/expeditions/iceland/"><b>I</b>celand</a> <a href="/expeditions/new-zealand/"><b>N</b>ew Zealand</a></p>
         <div class="socials">
           <a href="https://www.instagram.com/" aria-label="Instagram" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
           <a href="mailto:hello@noonwild.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
@@ -65,7 +66,7 @@ const ogImage = new URL(image, Astro.site).toString();
       <div><h4>Connect.</h4><ul><li><a href="/plan/">Plan your trip</a></li><li><a href="mailto:hello@noonwild.com">Contact us</a></li><li><a href="https://noontravel.com" rel="noopener">Noon Travel</a></li></ul></div>
       <div><h4>Resources.</h4><ul><li><a href="/expeditions/">Expeditions</a></li><li><a href="/stories/">Stories</a></li><li><a href="/destinations/">Destinations</a></li><li><a href="/#how">How it works</a></li></ul></div>
     </div>
-    <p class="fine">© {new Date().getFullYear()} Noon Wild. An affiliate of Noon Travel. All rights reserved. <a href="/credits/">Photo and video credits</a></p>
+    <p class="fine">© {new Date().getFullYear()} Basin Expeditions. An affiliate of Noon Travel. All rights reserved. <a href="/credits/">Photo and video credits</a></p>
   </footer>
 
   <script>

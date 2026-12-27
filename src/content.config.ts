@@ -18,7 +18,7 @@ const stories = defineCollection({
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),     // drafts are hidden everywhere and get no page
     author: z.string().default('Chas Arnold'),
-    authorRole: z.string().default('Noon Wild Advisor'),
+    authorRole: z.string().default('Basin Expeditions Advisor'),
     keyTakeaways: z.array(z.string()).default([]),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     related: z.array(z.string()).default([]),   // slugs of other stories for "Further reading"

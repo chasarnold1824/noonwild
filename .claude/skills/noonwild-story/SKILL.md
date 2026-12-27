@@ -1,9 +1,9 @@
 ---
 name: noonwild-story
-description: Research, write, illustrate and submit one Noon Wild journal story in Noon Travel's house format (explorer story plus how to travel it today, with cited hotel and destination images). Use for "write a story", "publish today's story", or the daily story run.
+description: Research, write, illustrate and submit one Basin Expeditions journal story in Noon Travel's house format (explorer story plus how to travel it today, with cited hotel and destination images). Use for "write a story", "publish today's story", or the daily story run.
 ---
 
-# Noon Wild story
+# Basin Expeditions story
 
 Produces one finished story for noonwild.com: a Markdown file in `src/content/stories/`, its images, and a pull request for Chas to approve. The site is Astro, hosted on Netlify; merging to `main` publishes it.
 
@@ -16,7 +16,7 @@ Read before writing: `references/format.md` (structure and voice, modeled on noo
 2. **Pick the topic.** In this order:
    - A story the user named.
    - The oldest story in `src/content/stories/` with `draft: true` (a "Coming soon" card). Replace its stub.
-   - Otherwise choose from demand signals, best first: Google Search Console queries for noonwild.com (if that connector is available: look for queries with impressions but no matching story), Apify trend results (if the Apify connector is available: Google Trends or Instagram/TikTok hashtag scrapers on luxury safari, expedition cruise, national park and explorer terms), then a web search for what luxury travel media are covering this month. Also skim noontravel.com/stories for what Noon is publishing, and do not duplicate Noon or an existing Noon Wild story.
+   - Otherwise choose from demand signals, best first: Google Search Console queries for noonwild.com (if that connector is available: look for queries with impressions but no matching story), Apify trend results (if the Apify connector is available: Google Trends or Instagram/TikTok hashtag scrapers on luxury safari, expedition cruise, national park and explorer terms), then a web search for what luxury travel media are covering this month. Also skim noontravel.com/stories for what Noon is publishing, and do not duplicate Noon or an existing Basin Expeditions story.
    - Every topic must pair **a real place travelers can book today** with **a real person who went there first and did something surprising** (explorer, naturalist, writer, scientist). Prefer lesser-known, entertaining figures over famous ones. Avoid figures whose legacy is mainly violence or exploitation.
    - Choose the category (Destination guide, Hotels, Explorer stories, Expert advice) and keep a mix across the week: about half the stories should go deep on the properties (what they offer, what makes each unique), and half should be story-led with light hotel mentions. See the depth table in `references/format.md`.
 

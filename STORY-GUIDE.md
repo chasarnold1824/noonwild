@@ -1,4 +1,4 @@
-# Noon Wild story guide
+# Basin Expeditions story guide
 
 This is the rulebook for publishing a story to noonwild.com. People and AI agents both follow it.
 
