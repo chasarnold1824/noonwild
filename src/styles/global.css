@@ -560,3 +560,6 @@ a.pin:hover i { transform: scale(1.25); }
 .ts-copy b { font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; } .ts-dek { font-size: 16px; line-height: 25px; color: var(--ink-2); } .ts-go { font-size: 15px; text-decoration: underline; text-underline-offset: 4px; } .ts-row a:hover .ts-go { opacity: .7; }
 @media (min-width: 768px) { .ts-row:not(.one) { grid-auto-flow: column; grid-auto-columns: 1fr; } .ts-row.one a { display: grid; grid-template-columns: 1fr 1fr; } .ts-row.one a { min-height: 380px; } .ts-row.one img { height: 0; min-height: 100%; aspect-ratio: auto; } .ts-row.one .ts-copy { justify-content: center; gap: 14px; padding: 40px 48px; } .ts-row.one b { font-size: 34px; } .ts-row.one .ts-dek { font-size: 17px; line-height: 27px; } }
 @media (max-width: 767px) { .trip-stories { padding-bottom: 72px; } }
+
+/* While a photo is being retried, keep its description out of sight (screen readers still get it). */
+img[data-retry] { color: transparent; }
