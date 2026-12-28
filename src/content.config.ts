@@ -9,6 +9,7 @@ const stories = defineCollection({
     dek: z.string(),                       // one-sentence summary for cards and SEO
     category: z.enum(['Destination guide', 'Explorer stories', 'Expert advice', 'Hotels']),
     region: z.string(),                    // e.g. "Yellowstone", "Rwanda"
+    trip: z.string().optional(), // slug of the expedition this story links to, from data/expeditions.ts
     date: z.coerce.date(),
     image: z.string(),                     // path under /public, e.g. /img/gorilla.jpg
     imageAlt: z.string(),
@@ -18,7 +19,7 @@ const stories = defineCollection({
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),     // drafts are hidden everywhere and get no page
     author: z.string().default('Chas Arnold'),
-    authorRole: z.string().default('Noon Wild Advisor'),
+    authorRole: z.string().default('Basin Expeditions Advisor'),
     keyTakeaways: z.array(z.string()).default([]),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     related: z.array(z.string()).default([]),   // slugs of other stories for "Further reading"

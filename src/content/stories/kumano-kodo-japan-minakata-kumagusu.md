@@ -152,4 +152,4 @@ Between Hakone and Kyoto. The route I would build is seven or eight nights: two 
 
 Most people see Japan as a sequence of cities with a ryokan in the middle. Add Kumano and the trip changes shape: two days of cedar and moss and small shrines, with the city after it rather than before. Minakata would have approved. He spent his life insisting that the small, obscure, unprofitable places were the ones that mattered, and on the Kumano Kodo he was right.
 
-If you would like us to build it, Noon Wild's advisors can arrange the whole route, from the Kumano inns, which need booking months ahead, to the boat up the river at Arashiyama.
+If you would like us to build it, our advisors can arrange the whole route, from the Kumano inns, which need booking months ahead, to the boat up the river at Arashiyama.

@@ -168,4 +168,4 @@ Land at Kilimanjaro and drive to Gibb's Farm for two nights: a full day in Ngoro
 
 Mary Leakey spent most of her life on her knees in that gorge, brushing dust off things nobody had seen for almost two million years. It is the right way to arrive at Ndutu. You come out of the gorge, the road drops down to the plains, and there are wildebeest to the horizon, a few hours old, already standing, already running. The oldest story about us, and the newest life on the grass, are an hour apart.
 
-If you would like us to plan it, Noon Wild's advisors can hold the camps, time it to the rains, and tell you honestly which week we would choose.
+If you would like us to plan it, our advisors can hold the camps, time it to the rains, and tell you honestly which week we would choose.
