@@ -141,4 +141,4 @@ Jolly spent her later decades writing about what Madagascar was losing, in books
 
 That is the thing to carry with you on the drive in from Fort Dauphin. Most explorer stories are about going somewhere first. Hers was about staying, about sitting in one small forest long enough to see what everyone else had missed. You only need a few mornings there to see it too.
 
-If you would like us to plan it, Noon Wild's advisors can hold a tent at Mandrare for the birth season, arrange the flights south, and tell you honestly how the roads are running when you go.
+If you would like us to plan it, our advisors can hold a tent at Mandrare for the birth season, arrange the flights south, and tell you honestly how the roads are running when you go.

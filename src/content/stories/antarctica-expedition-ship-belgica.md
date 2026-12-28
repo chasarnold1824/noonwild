@@ -192,4 +192,4 @@ These are the five I would look at first, in the order I would usually suggest t
 
 The Belgica's crew went south to fill in a blank on the map and came home having nearly died of darkness and bad food. Every comfort on these ships, the heated boot rooms, the fresh fruit at breakfast, the doctor down the corridor, is an answer to a lesson they learned the hard way. It is worth thinking about when you are standing on the deck in the Gerlache Strait with a coffee, looking at a coastline that a small Belgian ship mapped by hand.
 
-Choose the ship first, the month second and the cabin last. If you tell Noon Wild's advisors what you most want to see, and how you feel about the Drake, we will tell you which of these five, and which departure, fits.
+Choose the ship first, the month second and the cabin last. If you tell our advisors what you most want to see, and how you feel about the Drake, we will tell you which of these five, and which departure, fits.
