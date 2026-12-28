@@ -157,4 +157,4 @@ Seven nights in three places, in this order: two in Bangkok, two in Chiang Mai, 
 
 Khruba Siwichai never had the money, the permission or the engineers. He had a hoe, a dry season and the people of the north, and in under six months they made something the state had decided would take three years. When you ride up his road in the late afternoon, past the bronze statue at the bottom and on through the forest, you are travelling on the one thing in Chiang Mai that was built entirely by faith and goodwill.
 
-If you would like us to plan it, Noon Wild's advisors can hold the hotels, time the mountain for the light, and tell you honestly which villa we would choose.
+If you would like us to plan it, our advisors can hold the hotels, time the mountain for the light, and tell you honestly which villa we would choose.

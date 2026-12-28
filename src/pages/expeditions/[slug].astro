@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import TripCard from '../../components/TripCard.astro';
 import FieldJournal from '../../components/FieldJournal.astro';
 import { journals } from '../../data/journal';
+import TripStories from '../../components/TripStories.astro';
 import PhotoCredits from '../../components/PhotoCredits.astro';
 import { expeditions } from '../../data/expeditions';
 import { itineraries } from '../../data/itineraries';
@@ -17,7 +18,7 @@ const t = itineraries[slug], r = routes[`../../data/routes/${slug}.json`];
 const more = [1, 2, 3].map(i => expeditions[(at + i) % n]);
 const pic = (k: string): Photo => { if (!ph[k]) throw new Error(`No photo "${k}" (${slug})`); return ph[k]; };
 const pos = (k: string) => `object-position:${pic(k).pos ?? '50% 50%'}`;
-const used = [t.hero, t.story?.img, ...t.days.map(d => d.img), ...t.stays.map(s => s.img), t.ctaImg, ...journals[slug].prints.map(p => p.img)].filter(Boolean) as string[];
+const used = [t.hero, ...t.days.map(d => d.img), ...t.stays.map(s => s.img), t.ctaImg, ...journals[slug].prints.map(p => p.img)].filter(Boolean) as string[];
 if (t.days.length !== r.days.length) throw new Error(`${slug}: ${t.days.length} days of copy, ${r.days.length} on the map`);
 const legs = Object.entries(r.legs) as [string, { m: string; d: string }][];
 const plan = `/plan/?trip=${slug}`, map = slug === 'yellowstone' ? 'ys-base' : `base-${slug}`;
@@ -46,12 +47,6 @@ const stat = (s: string) => /^\d/.test(s) ? s.replace(/^(\d+)/, '<b>$1</b>') : s
       </div>
       <dl class="facts reveal">{t.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </div>
-    {t.story && <div class="container" style="padding-bottom:120px">
-      <a class="story-link reveal" href={`/stories/${t.story.id}/`}>
-        <img src={cdn(pic(t.story.img).src, 1400)} alt={pic(t.story.img).alt} loading="lazy" style={pos(t.story.img)}>
-        <span><span class="ti-kick">{t.story.kick}</span><span class="serif t-display">{t.story.name}</span><span class="sl-p">{t.story.p}</span><span class="btn btn-dark">Read the story</span></span>
-      </a>
-    </div>}
   </section>
 
   <section class="route" id="route" data-theme="light" aria-label="Day by day route">
@@ -103,6 +98,8 @@ const stat = (s: string) => /^\d/.test(s) ? s.replace(/^(\d+)/, '<b>$1</b>') : s
   </section>
 
   <FieldJournal slug={slug} />
+
+  <TripStories slug={slug} />
 
   <section class="light-band sec" data-theme="light" style="padding-top:0">
     <h2 class="t-display sec-title words" style="max-width:none">Where next.</h2>

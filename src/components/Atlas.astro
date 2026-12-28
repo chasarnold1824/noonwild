@@ -3,7 +3,7 @@
 import { expeditions } from '../data/expeditions';
 ---
 <div class="atlas" id="atlas">
-  <div class="atlas-world"><img src="/img/maps/world.jpg" alt="Relief map of the world showing all twelve Noon Wild expeditions."></div>
+  <div class="atlas-world"><img src="/img/maps/world.jpg" alt="Relief map of the world showing all twelve Basin expeditions."></div>
   <div class="atlas-pins">{expeditions.map((t, i) => {
     const Tag = t.page ? 'a' : 'span';
     return <Tag class:list={['pin', { left: t.side === 'l' }]} style={`left:${t.x}%;top:${t.y}%;--i:${i};--px:${t.x}%`} href={t.page ? `/expeditions/${t.slug}/` : undefined}><i>{i + 1}</i><b>{t.place}</b></Tag>;

@@ -1,6 +1,6 @@
-# Noon Wild
+# Basin Expeditions
 
-Website for Noon Wild (noonwild.com), luxury exploration travel. An affiliate of Noon Travel.
+Website for Basin Expeditions (noonwild.com), luxury exploration travel. An affiliate of Noon Travel.
 
 - Built with [Astro](https://astro.build). Hosted on Netlify.
 - Stories live in `src/content/stories/`. See `STORY-GUIDE.md` for how to publish.
