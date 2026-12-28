@@ -5,7 +5,7 @@ description: Research, write, illustrate and submit one Basin Expeditions journa
 
 # Basin Expeditions story
 
-Produces one finished story for noonwild.com: a Markdown file in `src/content/stories/`, its images, and a pull request for Chas to approve. The site is Astro, hosted on Netlify; merging to `main` publishes it.
+Produces one finished story for basinexpeditions.com: a Markdown file in `src/content/stories/`, its images, and a pull request for Chas to approve. The site is Astro, hosted on Netlify; merging to `main` publishes it.
 
 Read before writing: `references/format.md` (structure and voice, modeled on noontravel.com/stories) and `references/images.md` (where images come from and how to credit them). `STORY-GUIDE.md` at the repo root lists the front-matter fields.
 
@@ -17,7 +17,7 @@ Read before writing: `references/format.md` (structure and voice, modeled on noo
    - A story the user named.
    - The oldest story in `src/content/stories/` with `draft: true` (a "Coming soon" card). Replace its stub.
    - Otherwise write about a place on one of our expeditions (`src/data/expeditions.ts`; day-by-day stops and hotels in `src/data/itineraries.ts`). Count the stories each trip already has, published and in open pull requests, and pick a trip with the fewest. Do not repeat the trip of the last three stories. The place must be a real stop on that trip, not just the same country, and the hotel section should lead with the hotels on that trip. Set `trip: <slug>` in the front matter so the story links to the trip page.
-   - Use demand signals to choose which stop and which angle, best first: Google Search Console queries for noonwild.com (if that connector is available: look for queries with impressions but no matching story), Apify trend results (if the Apify connector is available: Google Trends or Instagram/TikTok hashtag scrapers on luxury safari, expedition cruise, national park and explorer terms), then a web search for what luxury travel media are covering this month. Also skim noontravel.com/stories for what Noon is publishing, and do not duplicate Noon or an existing Basin Expeditions story.
+   - Use demand signals to choose which stop and which angle, best first: Google Search Console queries for basinexpeditions.com (if that connector is available: look for queries with impressions but no matching story), Apify trend results (if the Apify connector is available: Google Trends or Instagram/TikTok hashtag scrapers on luxury safari, expedition cruise, national park and explorer terms), then a web search for what luxury travel media are covering this month. Also skim noontravel.com/stories for what Noon is publishing, and do not duplicate Noon or an existing Basin Expeditions story.
    - Every topic must pair **a real place travelers can book today** with **a real person who went there first and did something surprising** (explorer, naturalist, writer, scientist). Prefer lesser-known, entertaining figures over famous ones. Avoid figures whose legacy is mainly violence or exploitation.
    - Choose the category (Destination guide, Hotels, Explorer stories, Expert advice) and keep a mix across the week: about half the stories should go deep on the properties (what they offer, what makes each unique), and half should be story-led with light hotel mentions. See the depth table in `references/format.md`.
 

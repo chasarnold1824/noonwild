@@ -8,6 +8,18 @@
 [images]
   remote_images = ["https://.*"]
 
+# The old address sends everyone to the same page on the new one.
+[[redirects]]
+  from = "https://noonwild.com/*"
+  to = "https://basinexpeditions.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.noonwild.com/*"
+  to = "https://basinexpeditions.com/:splat"
+  status = 301
+  force = true
+
 # Destinations are grouped by world region; old country and park pages point to their region.
 [[redirects]]
   from = "/destinations/rwanda/*"
