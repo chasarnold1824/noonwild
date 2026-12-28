@@ -185,4 +185,4 @@ I would not try to add the cloud forest, the volcano and the beach to the same w
 
 Olof Wessberg had a fruit farm, a great many letters to write and no official standing whatsoever, and there are two protected forests on the map of Costa Rica in good part because of him. You will have a guide, a boat and a cold drink at the end of the trail. When the macaws go over, loud and in pairs, it is worth remembering that somebody had to ask for this.
 
-If you would like us to plan it, Noon Wild's advisors can reserve the park day, match it to the right lodge, and tell you honestly which side of the peninsula suits you.
+If you would like us to plan it, our advisors can reserve the park day, match it to the right lodge, and tell you honestly which side of the peninsula suits you.
