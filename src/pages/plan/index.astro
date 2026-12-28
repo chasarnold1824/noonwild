@@ -7,7 +7,7 @@ const stories = await getCollection('stories', s => !s.data.draft);
 // Names used to fill in the "where" box when someone arrives from a trip or a story.
 const names = { trips: Object.fromEntries(trips.map(t => [t.slug, t.name])), stories: Object.fromEntries(stories.map(s => [s.id, s.data.title])) };
 ---
-<Base title="Design your own expedition" description="Tell a Noon Wild advisor where you are drawn. We reply with ideas, seasons and a first itinerary." light>
+<Base title="Design your own expedition" description="Tell a Basin Expeditions advisor where you are drawn. We reply with ideas, seasons and a first itinerary." light>
   <section class="plan" data-theme="light">
     <div>
       <h1 class="t-display words" id="plan-h">Design your own expedition.</h1>
