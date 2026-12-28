@@ -189,4 +189,4 @@ If things settle, the trip to watch is SeaTrek's sailing from Ternate to Sorong 
 
 Start in Sarawak, though. Wallace left it in 1856 with the beginnings of an idea that would change biology. He also left with a teenager who could cook, and I think that was the luckiest thing he took. The mountain is still there above the river mouth, going blue in the evening, and there is finally a house at the foot of it that tells Ali's story too.
 
-If you would like us to plan it, Noon Wild's advisors can hold the villa, find the guide for Peninjau, and tell you honestly when the road east is worth taking again.
+If you would like us to plan it, our advisors can hold the villa, find the guide for Peninjau, and tell you honestly when the road east is worth taking again.
