@@ -155,4 +155,4 @@ Eight nights, in this order. Land at Keflavík and spend the first night at The 
 
 Ida Pfeiffer stood on top of Hekla in the snow, looked for a crater that was not there, and saw a whole country of burnt-out fire. She was 47, alone, and on horseback. You will have a warm car, a hot tub and someone to wake you when the sky turns green. It is still the same island, and it still looks like nowhere else.
 
-If you would like us to plan it, Noon Wild's advisors can hold the rooms, book the ice cave on the right morning, and tell you honestly which week we would choose.
+If you would like us to plan it, our advisors can hold the rooms, book the ice cave on the right morning, and tell you honestly which week we would choose.
