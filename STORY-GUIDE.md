@@ -1,10 +1,10 @@
 # Basin Expeditions story guide
 
-This is the rulebook for publishing a story to noonwild.com. People and AI agents both follow it.
+This is the rulebook for publishing a story to basinexpeditions.com. People and AI agents both follow it.
 
 ## How publishing works
 
-Each story is one Markdown file in `src/content/stories/`. Add or edit a file and push it to the `main` branch, and Netlify rebuilds and publishes the site in about a minute. The file name becomes the URL: `yellowstone-like-hemingway.md` becomes `noonwild.com/stories/yellowstone-like-hemingway/`.
+Each story is one Markdown file in `src/content/stories/`. Add or edit a file and push it to the `main` branch, and Netlify rebuilds and publishes the site in about a minute. The file name becomes the URL: `yellowstone-like-hemingway.md` becomes `basinexpeditions.com/stories/yellowstone-like-hemingway/`.
 
 ## Front matter (required fields)
 
