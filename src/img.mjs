@@ -14,3 +14,8 @@ export function rehypeCdnImages() {
   };
   return tree => walk(tree);
 }
+// Stories drafted before the rename still say "Noon Wild" in the text.
+export function rehypeBrand() {
+  const walk = n => { if (n.type === 'text') n.value = n.value.replace(/Noon Wild(['\u2019])s/g, 'Basin Expeditions$1').replace(/Noon Wild/g, 'Basin Expeditions'); (n.children || []).forEach(walk); };
+  return tree => walk(tree);
+}

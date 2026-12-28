@@ -5,7 +5,7 @@ import { allStories } from '../../lib';
 const stories = await allStories();
 const cats = ['All', ...['Destination guide', 'Explorer stories', 'Expert advice', 'Hotels'].filter(c => stories.some(s => s.data.category === c))];
 ---
-<Base title="Stories" description="Destination guides and true explorer stories from Noon Wild." light>
+<Base title="Stories" description="Destination guides and true explorer stories from Basin Expeditions." light>
   <section class="page-top" data-theme="light">
     <h1 class="t-display words">Stories from the wild.</h1>
     <p class="reveal" style="--d:.3s">Destination guides, expert advice and the true stories of the explorers who went first, with how to follow them today.</p>
