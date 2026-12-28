@@ -47,7 +47,7 @@ export function withAutoDestinations(stories: { data: { region: string; image: s
     if (out.some(d => storyInDestination(s.data.region, d))) continue;
     const name = s.data.region;
     out.push({ slug: slugify(name), name, regions: [name], img: s.data.image, pos: s.data.imagePosition ?? '50% 50%',
-      blurb: `Noon Wild's stories from ${name}, and how to travel there now.` });
+      blurb: `Our stories from ${name}, and how to travel there now.` });
   }
   return out;
 }

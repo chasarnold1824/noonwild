@@ -159,4 +159,4 @@ Four nights at Kanha, ideally in March. Fly to Jabalpur through Delhi or Mumbai 
 
 George Schaller spent more than a year in Kanha, sat in the same meadows at dawn, and was the first to write down what a tiger actually does all day. He did it with a notebook, a pair of binoculars and a wife and two small boys waiting at the bungalow. You will have a naturalist, a jeep and a hot breakfast in a basket. It is still the same forest, and the barasingha he counted are still in the meadows, in far greater numbers than when he left.
 
-If you would like us to plan it, Noon Wild's advisors can hold the lodge, book the permits on the right mornings, and tell you honestly which zones we would choose.
+If you would like us to plan it, our advisors can hold the lodge, book the permits on the right mornings, and tell you honestly which zones we would choose.
