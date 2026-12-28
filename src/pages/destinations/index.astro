@@ -7,7 +7,7 @@ const stories = await allStories();
 // Only destinations with at least one published story, so every card opens a page with stories on it.
 const destinations = withAutoDestinations(stories).filter(d => stories.some(s => storyInDestination(s.data.region, d)));
 ---
-<Base title="Destinations" description="Where Noon Wild travels: the wild places with the best stories, and the finest lodges at their edge.">
+<Base title="Destinations" description="Where Basin Expeditions travels: the wild places with the best stories, and the finest lodges at their edge.">
   <div class="container dest-page" data-theme="dark">
     <p class="dest-crumb"><a href="/">Home</a> / <span>Destinations</span></p>
     <div class="dest-head">
