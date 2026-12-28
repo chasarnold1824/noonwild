@@ -2,7 +2,7 @@
 
 Modeled closely on Noon Travel's stories (noontravel.com/stories), studied November 2026: "How to Plan a Honeymoon: When to Book, How to Split the Trip, and the Hotels I Send Couples To.", "Sydney or Melbourne: Which to Book This Australian Summer, and Where to Stay in Each.", "White Elephant Aspen Is Open, and It's Already the Best New Hotel in the Rockies.", "Hawaii Luxury Travel Guide 2026: Which Island, Which Hotel." Before writing, re-read two of Noon's newest stories; their voice drifts and ours should follow it.
 
-Noon Wild's one addition: every story is anchored in a true explorer story. Everything else should read like Noon.
+Basin Expeditions' one addition: every story is anchored in a true explorer story. Everything else should read like Noon.
 
 ## Titles
 
@@ -30,7 +30,7 @@ Mix the calendar so roughly half of stories carry real hotel depth and half are 
 
 ## Structure
 
-1. **Opening, 3 or 4 paragraphs.** In the Noon voice, start from a real, recurring moment ("Every November the same question lands in my inbox...") or, for Noon Wild, from the explorer's moment ("In the summer of 1930, Ernest Hemingway drove west..."). State the honest answer early. End the opening by saying what the piece will do: "Here is how I would decide, and where I would put you."
+1. **Opening, 3 or 4 paragraphs.** In the Noon voice, start from a real, recurring moment ("Every November the same question lands in my inbox...") or, for Basin Expeditions, from the explorer's moment ("In the summer of 1930, Ernest Hemingway drove west..."). State the honest answer early. End the opening by saying what the piece will do: "Here is how I would decide, and where I would put you."
 2. **Optional TL;DR line** for Hotels stories: "TL;DR: [property] opened [date] on [street]: [rooms], [restaurant], [one distinctive thing]..."
 3. **H2 sections, 4 to 7.** Mostly real questions people search ("When should you go?", "Do you need a permit?", "Which lodge should you book?"), with a few "Place: angle" headings. Answer each question in its first sentence, then explain: "Nine to twelve months before you travel if the lodge is small, seasonal or famous..."
 4. **Where to stay** (when the category calls for it): property paragraphs, grouped if useful ("The classic", "The quieter choice", "The newer trio").
@@ -60,7 +60,7 @@ Every fact in the paragraph comes from the property's own site, Forbes Travel Gu
 - Rules of thumb stated as rules: "Two stops for anything from ten nights, one stop for anything under eight."
 - Specific over general: dates, room counts, square metres or feet, minutes from the airport, the exact season.
 - Honest framing: "the honest answer is...", "which surprises people", "that is the part people underestimate".
-- "We" and "Noon Wild's advisors" near the end, sparingly.
+- "We" and "our advisors" near the end, sparingly.
 - Warm about the explorer, never romanticizing colonialism or trophy hunting; say plainly what has changed.
 - No em dashes (house rule; Noon's newest stories avoid them too). No pull quotes repeating the body. No exclamation marks. Avoid "nestled", "hidden gem", "bucket list", "unforgettable", "breathtaking".
 
@@ -74,5 +74,5 @@ Every fact in the paragraph comes from the property's own site, Forbes Travel Gu
 - `dek`: one or two sentences, the hook plus the promise.
 - `keyTakeaways`: 3 to 5 complete, specific lines (a verdict, a rule, a season, a price).
 - `faq`: 4 or 5 questions people actually search, answered directly ("February 3, 2026. It is fully open and taking reservations now.").
-- `related`: slugs of 2 to 4 published Noon Wild stories.
+- `related`: slugs of 2 to 4 published Basin Expeditions stories.
 - `sources`: every source in the fact table.
