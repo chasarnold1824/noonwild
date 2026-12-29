@@ -67,8 +67,8 @@ sources:
     url: https://www.relaischateaux.com/us/restaurant/dining-tent-sujan-sher-bagh/
   - title: "Wikimedia Commons: Fort of Ranthambore as visible from Ranthambore National Park"
     url: https://commons.wikimedia.org/wiki/File:Fort_of_Ranthambore_as_visible_from_Ranthambore_National_Park.jpg
-  - title: "Wikimedia Commons: A tiger at Ranthambore National Park (2016)"
-    url: https://commons.wikimedia.org/wiki/File:A_tiger_at_Ranthambore_National_Park_(2016)_1.jpg
+  - title: "Wikimedia Commons: The Powerful Yawn of a Bengal Tiger at Ranthambore national park"
+    url: https://commons.wikimedia.org/wiki/File:The_Powerful_Yawn_of_a_Bengal_Tiger_at_Ranthambore_national_park.jpg
   - title: "Wikimedia Commons: Padam Talao"
     url: https://commons.wikimedia.org/wiki/File:Padam_Talao.jpg
 ---
@@ -91,7 +91,7 @@ By moving people out, which is the hard part, and then waiting. In April 1973 In
 
 For a long time nothing seemed to happen. In the first years, as the Ranthambore naturalist Dicky Singh tells it, nobody saw a tiger at all, only the odd set of pugmarks, and the team celebrated a fresh track or a dropping as an event. Then the grass grew back, the deer came back, and the tigers followed. Ranthambore became a national park in 1980. According to the Sanctuary Nature Foundation, Rathore also stopped the old practices of baiting tigers and driving the forest at night, and very soon the tigers were being seen in the day.
 
-<figure><img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/A_tiger_at_Ranthambore_National_Park_%282016%29_1.jpg" alt="A Bengal tiger walking through dry grass and scrub in daylight in Ranthambore National Park, Rajasthan." loading="lazy"><figcaption>A tiger out in daylight in Ranthambore, the behavior that made the park famous. Image courtesy of <a href="https://commons.wikimedia.org/wiki/File:A_tiger_at_Ranthambore_National_Park_(2016)_1.jpg" rel="noopener">Vishwam sharma via Wikimedia Commons</a> (CC BY-SA 4.0).</figcaption></figure>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/b/b3/The_Powerful_Yawn_of_a_Bengal_Tiger_at_Ranthambore_national_park.jpg" alt="A Bengal tiger yawning in the morning light in Ranthambore National Park, Rajasthan, its teeth and whiskers sharp against the forest." loading="lazy"><figcaption>A tiger in Ranthambore at a quarter past nine in the morning, the daytime habit that made the park famous. Image courtesy of <a href="https://commons.wikimedia.org/wiki/File:The_Powerful_Yawn_of_a_Bengal_Tiger_at_Ranthambore_national_park.jpg" rel="noopener">Rohit Sharma via Wikimedia Commons</a> (CC BY-SA 4.0).</figcaption></figure>
 
 ## Why do Ranthambore's tigers walk in daylight?
 
