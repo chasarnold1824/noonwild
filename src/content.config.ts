@@ -7,7 +7,7 @@ const stories = defineCollection({
   schema: z.object({
     title: z.string(),
     dek: z.string(),                       // one-sentence summary for cards and SEO
-    category: z.enum(['Destination guide', 'Explorer stories', 'Expert advice', 'Hotels']),
+    category: z.enum(['Destination guide', 'Explorer stories', 'Expert advice', 'Hotels', 'News']),
     region: z.string(),                    // e.g. "Yellowstone", "Rwanda"
     trip: z.string().optional(), // slug of the expedition this story links to, from data/expeditions.ts
     date: z.coerce.date(),
