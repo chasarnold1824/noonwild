@@ -1,6 +1,6 @@
 ---
 title: "Queen Maud Land, Charted From a Seaplane."
-dek: "In the summer of 1929 to 1930, a Norwegian pilot lowered a seaplane off a whaling ship, flew it to the edge of an unmapped continent, and named the coast where the emperors of Atka Bay now raise their chicks. Here is Hjalmar Riiser-Larsen's story, and how you reach the same ice today: five hours by private jet from Cape Town."
+dek: "In the summer of 1929 to 1930, a Norwegian pilot lowered a seaplane off an expedition ship, flew it to the edge of an unmapped continent, and named the coast where the emperors of Atka Bay now raise their chicks. Here is Hjalmar Riiser-Larsen's story, and how you reach the same ice today: five hours by private jet from Cape Town."
 category: Explorer stories
 region: Antarctica
 trip: antarctica
