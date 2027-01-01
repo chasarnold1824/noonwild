@@ -25,6 +25,9 @@ Noon does not review hotels in every story. Match the depth to the category:
 | Hotels | One property, Noon's "White Elephant Aspen" format | Deepest: the whole story is the property, in sections (design, rooms and which suite, food and drink, what it unlocks, rates) |
 | Explorer stories | The explorer's tale first, the trip second | Light: name 1 or 2 places to stay in a sentence or two each |
 | Expert advice | How to plan something (permits, seasons, first safari) | Medium: pairings or a short "where I would put you" list |
+| News | One recent piece of expedition travel news: an opening, a new route, a rule change, a comeback | Light to medium: the property or ship in the news gets a property paragraph; otherwise 1 or 2 places to stay nearby |
+
+Hotel spotlights (category Hotels) and News stories do not need an explorer. Open a Hotels story from the moment of arrival or from the one thing nobody else has, and open a News story with the news itself in the first sentence, with its date. A News story's H2s are the questions a traveler asks: "What is new?", "When does it open?", "What does it change?", "How would I go?". Its sources must include the primary announcement.
 
 Mix the calendar so roughly half of stories carry real hotel depth and half are story-led.
 
